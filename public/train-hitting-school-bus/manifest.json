@@ -1,0 +1,61 @@
+{
+  "id": "train-hitting-school-bus",
+  "title": "Train Hitting School Bus",
+  "tags": [],
+
+  "imageUrl": "template.png",
+  "captions": [
+    {
+      "label": "Bus",
+      "content": "My Ideas",
+
+      "visible": true,
+      "position": {
+        "top": 11.648,
+        "left": 48.012,
+        "right": 94.566,
+        "bottom": 31.390,
+        "rotation": 0
+      },
+
+      "horizontalAlignment": "middle",
+      "verticalAlignment": "center",
+
+      "textTransform": "upper",
+      "textStyle": {
+        "fontFamily": "Impact",
+        "fontSize": 12,
+        "fontColor": "#FFFFFF",
+
+        "fontEffect": "outline",
+        "effectColor": "#000000"
+      }
+    },
+    {
+      "label": "Train",
+      "content": "My free time",
+
+      "visible": true,
+      "position": {
+        "top": 58.365,
+        "left": 14.529,
+        "bottom": 89.464,
+        "right": 48.598,
+        "rotation": 0
+      },
+
+      "horizontalAlignment": "middle",
+      "verticalAlignment": "center",
+
+      "textTransform": "upper",
+      "textStyle": {
+        "fontFamily": "Impact",
+        "fontSize": 12,
+        "fontColor": "#FFFFFF",
+
+        "fontEffect": "outline",
+        "effectColor": "#000000"
+      }
+    }
+  ]
+}

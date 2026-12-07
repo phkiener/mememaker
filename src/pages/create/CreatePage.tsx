@@ -1,6 +1,6 @@
 import Loader from "./CreatePage.loader";
 import { NavLink } from "react-router";
-import { useState } from "react";
+import { useReducer, useState } from "react";
 import CaptionControl from "./CaptionControl";
 import { buttonVariants } from "@/components/ui/button.tsx";
 import * as Lucide from "lucide-react";
@@ -35,18 +35,18 @@ export default function CreatePage() {
             <section className="max-h-full">
                 <img onLoad={img => getScale(img.currentTarget)}
                      src={template.imageUrl}
-                     alt={template.id}
+                     alt="Template"
                      className="w-full h-full object-contain"
                      style={ { anchorName: "--image"} } />
 
                 <svg viewBox={`0 0 ${size.originalWidth} ${size.originalHeight}`}
                      className="absolute"
                      style={ { positionAnchor: "--image", positionArea: "span-all", height: "anchor-size()", width: "anchor-size()" } }>
-                    {template.captions.map(caption => <RenderedCaption key={caption.label} caption={caption} />)}
+                    {template.captionIds.map(id => <RenderedCaption key={id} caption={template.captions[id]} />)}
                 </svg>
             </section>
             <section className="grow flex flex-col gap-4 items-stretch pr-4 overflow-y-auto">
-                {template.captions.map(c => <CaptionControl key={c.label} caption={c} />)}
+                {template.captionIds.map(id => <CaptionControl key={id} caption={template.captions[id]} />)}
             </section>
         </main>
     </>);

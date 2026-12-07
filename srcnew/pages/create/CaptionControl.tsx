@@ -1,5 +1,6 @@
 import type { Caption } from "../../templates";
-import {SegmentedRadioButton} from "../../components/inputs/SegmentedRadioButton.tsx";
+import { SegmentedRadioButton } from "../../components/inputs/SegmentedRadioButton.tsx";
+import classes from "./CaptionControl.module.css";
 
 export interface CaptionProps {
     caption: Caption
@@ -7,21 +8,10 @@ export interface CaptionProps {
 
 export default function CaptionControl({ caption }: CaptionProps) {
     return (
-        <details>
+        <details className={classes.captionControl}>
             <summary>
-                <fieldset>
-                    <legend>{caption.label}</legend>
-
-                    <label>
-                        Visible:
-                        <input type="checkbox" name={`${caption.label}-visible`} checked={caption.visible}></input>
-                    </label>
-
-                    <label>
-                        Content:
-                        <textarea>{caption.content}</textarea>
-                    </label>
-                </fieldset>
+                <h4>{caption.label}</h4>
+                <textarea>{caption.content}</textarea>
             </summary>
 
             <fieldset>
@@ -57,17 +47,50 @@ export default function CaptionControl({ caption }: CaptionProps) {
                                   value={caption.horizontalAlignment}
                                   onChange={() => {}}
                                   options={[
-                                      { value: "left", label: "LEFT" },
-                                      { value: "middle", label: "MIDDLE" },
-                                      { value: "right", label: "RIGHT" }]} />
+                                      { value: "left", label: (<>
+                                              <svg viewBox="0 0 16 16" width="24px" height="24px">
+                                                  <line x1="02" x2="14" y1="04" y2="04" stroke="black" strokeWidth="2px" />
+                                                  <line x1="02" x2="10" y1="08" y2="08" stroke="black" strokeWidth="2px" />
+                                                  <line x1="02" x2="14" y1="12" y2="12" stroke="black" strokeWidth="2px" />
+                                              </svg>
+                                          </>) },
+                                      { value: "middle", label: (<>
+                                              <svg viewBox="0 0 16 16" width="24px" height="24px">
+                                                  <line x1="02" x2="14" y1="04" y2="04" stroke="black" strokeWidth="2px" />
+                                                  <line x1="04" x2="12" y1="08" y2="08" stroke="black" strokeWidth="2px" />
+                                                  <line x1="02" x2="14" y1="12" y2="12" stroke="black" strokeWidth="2px" />
+                                              </svg>
+                                          </>) },
+                                      { value: "right", label: (<>
+                                              <svg viewBox="0 0 16 16" width="24px" height="24px">
+                                                  <line x1="02" x2="14" y1="04" y2="04" stroke="black" strokeWidth="2px" />
+                                                  <line x1="06" x2="14" y1="08" y2="08" stroke="black" strokeWidth="2px" />
+                                                  <line x1="02" x2="14" y1="12" y2="12" stroke="black" strokeWidth="2px" />
+                                              </svg>
+                                          </>) }]} />
 
             <SegmentedRadioButton label={"Vertical Alignment"}
                                   value={caption.verticalAlignment}
                                   onChange={() => {}}
                                   options={[
-                                      { value: "top", label: "TOP" },
-                                      { value: "center", label: "CENTER" },
-                                      { value: "bottom", label: "BOTTOM" }]} />
+                                      { value: "top", label: (<>
+                                              <svg viewBox="0 0 16 16" width="24px" height="24px">
+                                                  <line x1="02" x2="14" y1="02" y2="02" stroke="black" strokeWidth="2px" />
+                                                  <line x1="02" x2="10" y1="06" y2="06" stroke="black" strokeWidth="2px" />
+                                              </svg>
+                                          </>) },
+                                      { value: "center", label: (<>
+                                              <svg viewBox="0 0 16 16" width="24px" height="24px">
+                                                  <line x1="02" x2="14" y1="06" y2="06" stroke="black" strokeWidth="2px" />
+                                                  <line x1="02" x2="10" y1="10" y2="10" stroke="black" strokeWidth="2px" />
+                                              </svg>
+                                          </>) },
+                                      { value: "bottom", label: (<>
+                                              <svg viewBox="0 0 16 16" width="24px" height="24px">
+                                                  <line x1="02" x2="14" y1="10" y2="10" stroke="black" strokeWidth="2px" />
+                                                  <line x1="02" x2="10" y1="14" y2="14" stroke="black" strokeWidth="2px" />
+                                              </svg>
+                                          </>) }]} />
 
             <fieldset>
                 <legend>Text Style</legend>
@@ -95,9 +118,21 @@ export default function CaptionControl({ caption }: CaptionProps) {
                                       value={caption.textStyle.fontEffect}
                                       onChange={() => {}}
                                       options={[
-                                          { value: "shadow", label: "SHADOW" },
-                                          { value: "outline", label: "OUTLINE" },
-                                          { value: "none", label: "NONE" }]} />
+                                          { value: "shadow", label: (<>
+                                                  <svg viewBox="0 0 16 16" width="24px" height="24px">
+                                                      <text x="4" y="14" filter="drop-shadow(2px 2px 1px black)" fill="white" fontFamily="Impact">A</text>
+                                                  </svg>
+                                              </>) },
+                                          { value: "outline", label: (<>
+                                                  <svg viewBox="0 0 16 16" width="24px" height="24px">
+                                                      <text x="4" y="14" stroke="black" fill="white" fontFamily="Impact">A</text>
+                                                  </svg>
+                                              </>) },
+                                          { value: "none", label: (<>
+                                                  <svg viewBox="0 0 16 16" width="24px" height="24px">
+                                                      <text x="4" y="14" fontFamily="Impact">A</text>
+                                                  </svg>
+                                              </>) }]} />
 
                 <label>
                     Effect Color
@@ -109,10 +144,26 @@ export default function CaptionControl({ caption }: CaptionProps) {
                                   value={caption.textTransform}
                                   onChange={() => {}}
                                   options={[
-                                      { value: "upper", label: "UPPER" },
-                                      { value: "lower", label: "LOWER" },
-                                      { value: "alternate", label: "ALTERNATE" },
-                                      { value: "none", label: "ORIGINAL" }]} />
+                                      { value: "upper", label: (<>
+                                              <svg viewBox="0 0 32 16" width="48px" height="24px">
+                                                  <text x="3" y="15" fontFamily="Impact">ABC</text>
+                                              </svg>
+                                          </>) },
+                                      { value: "lower", label: (<>
+                                              <svg viewBox="0 0 32 16" width="48px" height="24px">
+                                                  <text x="3" y="15" fontFamily="Impact">abc</text>
+                                              </svg>
+                                          </>) },
+                                      { value: "alternate", label: (<>
+                                              <svg viewBox="0 0 32 16" width="48px" height="24px">
+                                                  <text x="3" y="15" fontFamily="Impact">aBc</text>
+                                              </svg>
+                                          </>) },
+                                      { value: "none", label: (<>
+                                              <svg viewBox="0 0 32 16" width="48px" height="24px">
+                                                  <text x="3" y="15" fontFamily="Impact">Abc</text>
+                                              </svg>
+                                          </>) }]} />
 
         </details>
     );

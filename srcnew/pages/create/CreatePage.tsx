@@ -2,6 +2,7 @@ import Loader from "./CreatePage.loader";
 import { NavLink } from "react-router";
 import { useState } from "react";
 import CaptionControl from "./CaptionControl";
+import classes from "./CreatePage.module.css";
 
 export default function CreatePage() {
     const data = Loader.useData();
@@ -13,17 +14,17 @@ export default function CreatePage() {
     const [template, setTemplate] = useState(data);
 
     return (<>
-        <header>
-            {data.title}
+        <header className={classes.header}>
+            <h2>{data.title}</h2>
 
             <NavLink to="/">All templates</NavLink>
         </header>
 
-        <main>
-            <section id="preview">
+        <main className={classes.main}>
+            <section className={classes.preview}>
                 <img src={template.imageUrl} alt={template.id} />
             </section>
-            <section id="controls">
+            <section className={classes.controls}>
                 {template.captions.map(c => <CaptionControl key={c.label} caption={c} />)}
             </section>
         </main>

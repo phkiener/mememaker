@@ -1,5 +1,5 @@
 import { type LoaderFunctionArgs, useLoaderData } from "react-router";
-import { loadTemplate, type Template } from "../../templates";
+import { loadTemplate, type Template } from "@/templates";
 
 export function useCreatePageData() {
     return useLoaderData<Template | undefined>()

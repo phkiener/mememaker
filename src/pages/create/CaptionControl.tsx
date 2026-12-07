@@ -1,4 +1,4 @@
-import type { Caption } from "../../templates";
+import type { Caption } from "@/templates";
 import { SegmentedRadioButton } from "../../components/inputs/SegmentedRadioButton.tsx";
 import classes from "./CaptionControl.module.css";
 

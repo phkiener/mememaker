@@ -1,5 +1,5 @@
 import { useLoaderData } from "react-router";
-import { loadTemplates, type Template } from "../../templates";
+import { loadTemplates, type Template } from "@/templates";
 
 export function useListPageData() {
     return useLoaderData<Template[]>()

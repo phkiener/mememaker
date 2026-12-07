@@ -1,0 +1,13 @@
+# IDEs
+.idea/
+.vs/
+.vscode/
+
+# Build outputs
+[bB]in/
+[oO]bj/
+[pP]ublish/
+
+# User files
+*.user
+.DS_Store

@@ -1,4 +1,5 @@
 import type { Caption } from "../../templates";
+import {SegmentedRadioButton} from "../../components/inputs/SegmentedRadioButton.tsx";
 
 export interface CaptionProps {
     caption: Caption
@@ -52,43 +53,21 @@ export default function CaptionControl({ caption }: CaptionProps) {
                 </label>
             </fieldset>
 
-            <fieldset>
-                <legend>Horizontal Alignment</legend>
+            <SegmentedRadioButton label={"Horizontal Alignment"}
+                                  value={caption.horizontalAlignment}
+                                  onChange={() => {}}
+                                  options={[
+                                      { value: "left", label: "LEFT" },
+                                      { value: "middle", label: "MIDDLE" },
+                                      { value: "right", label: "RIGHT" }]} />
 
-                <label>
-                    Left
-                    <input type="radio" name={`${caption.label}-horizontal`} value="left" checked={caption.horizontalAlignment === "left"}></input>
-                </label>
-
-                <label>
-                    Middle
-                    <input type="radio" name={`${caption.label}-horizontal`} value="middle" checked={caption.horizontalAlignment === "middle"}></input>
-                </label>
-
-                <label>
-                    Right
-                    <input type="radio" name={`${caption.label}-horizontal`} value="right" checked={caption.horizontalAlignment === "right"}></input>
-                </label>
-            </fieldset>
-
-            <fieldset>
-                <legend>Vertical Alignment</legend>
-
-                <label>
-                    Top
-                    <input type="radio" name={`${caption.label}-vertical`} value="top" checked={caption.verticalAlignment === "top"}></input>
-                </label>
-
-                <label>
-                    Center
-                    <input type="radio" name={`${caption.label}-vertical`} value="center" checked={caption.verticalAlignment === "center"}></input>
-                </label>
-
-                <label>
-                    Bottom
-                    <input type="radio" name={`${caption.label}-vertical`} value="bottom" checked={caption.verticalAlignment === "bottom"}></input>
-                </label>
-            </fieldset>
+            <SegmentedRadioButton label={"Vertical Alignment"}
+                                  value={caption.verticalAlignment}
+                                  onChange={() => {}}
+                                  options={[
+                                      { value: "top", label: "TOP" },
+                                      { value: "center", label: "CENTER" },
+                                      { value: "bottom", label: "BOTTOM" }]} />
 
             <fieldset>
                 <legend>Text Style</legend>
@@ -112,24 +91,13 @@ export default function CaptionControl({ caption }: CaptionProps) {
                     <input type="color" name={`${caption.label}-fontcolor`} value={caption.textStyle.fontColor}></input>
                 </label>
 
-                <fieldset>
-                    <legend>Font Effect</legend>
-
-                    <label>
-                        Shadow
-                        <input type="radio" name={`${caption.label}-fonteffect`} value="top" checked={caption.textStyle.fontEffect === "shadow"}></input>
-                    </label>
-
-                    <label>
-                        Outline
-                        <input type="radio" name={`${caption.label}-fonteffect`} value="outline" checked={caption.textStyle.fontEffect === "outline"}></input>
-                    </label>
-
-                    <label>
-                        None
-                        <input type="radio" name={`${caption.label}-fonteffect`} value="none" checked={caption.textStyle.fontEffect === "none"}></input>
-                    </label>
-                </fieldset>
+                <SegmentedRadioButton label={"Effect"}
+                                      value={caption.textStyle.fontEffect}
+                                      onChange={() => {}}
+                                      options={[
+                                          { value: "shadow", label: "SHADOW" },
+                                          { value: "outline", label: "OUTLINE" },
+                                          { value: "none", label: "NONE" }]} />
 
                 <label>
                     Effect Color
@@ -137,29 +105,15 @@ export default function CaptionControl({ caption }: CaptionProps) {
                 </label>
             </fieldset>
 
-            <fieldset>
-                <legend>Text Transform</legend>
+            <SegmentedRadioButton label={"Text Transform"}
+                                  value={caption.textTransform}
+                                  onChange={() => {}}
+                                  options={[
+                                      { value: "upper", label: "UPPER" },
+                                      { value: "lower", label: "LOWER" },
+                                      { value: "alternate", label: "ALTERNATE" },
+                                      { value: "none", label: "ORIGINAL" }]} />
 
-                <label>
-                    Uppercase
-                    <input type="radio" name={`${caption.label}-texttransform`} value="upper" checked={caption.textTransform === "upper"}></input>
-                </label>
-
-                <label>
-                    Lowercase
-                    <input type="radio" name={`${caption.label}-texttransform`} value="lower" checked={caption.textTransform === "lower"}></input>
-                </label>
-
-                <label>
-                    Alternating
-                    <input type="radio" name={`${caption.label}-texttransform`} value="alternate" checked={caption.textTransform === "alternate"}></input>
-                </label>
-
-                <label>
-                    Original
-                    <input type="radio" name={`${caption.label}-texttransform`} value="none" checked={caption.textTransform === "none"}></input>
-                </label>
-            </fieldset>
         </details>
     );
 }

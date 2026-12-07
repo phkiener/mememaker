@@ -21,13 +21,14 @@
       "horizontalAlignment": "middle",
       "verticalAlignment": "center",
 
-      "textTransform": "upper",
       "textStyle": {
         "fontFamily": "Impact",
         "fontSize": 72,
-        "fontColor": "#FFFFFF",
 
-        "fontEffect": "outline",
+        "textEffect": "outline",
+        "textTransform": "upper",
+
+        "textColor": "#FFFFFF",
         "effectColor": "#000000"
       }
     },
@@ -47,13 +48,14 @@
       "horizontalAlignment": "middle",
       "verticalAlignment": "center",
 
-      "textTransform": "upper",
       "textStyle": {
         "fontFamily": "Impact",
         "fontSize": 72,
-        "fontColor": "#FFFFFF",
 
-        "fontEffect": "outline",
+        "textEffect": "outline",
+        "textTransform": "upper",
+
+        "textColor": "#FFFFFF",
         "effectColor": "#000000"
       }
     }

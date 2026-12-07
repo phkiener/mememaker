@@ -24,7 +24,7 @@ public sealed partial class App(HttpClient httpClient) : ComponentBase
                     var fetchedTemplate = await httpClient.GetFromJsonAsync<Template>($"memes/{id}/manifest.json");
                     if (fetchedTemplate != null)
                     {
-                        templates.Add(fetchedTemplate);
+                        templates.Add(fetchedTemplate with { ImageUrl = $"{httpClient.BaseAddress}memes/{id}/{fetchedTemplate.ImageUrl}" });
                     }
                 }
             }
@@ -36,6 +36,14 @@ public sealed partial class App(HttpClient httpClient) : ComponentBase
         catch (Exception)
         {
             fetchingFailed = true;
+        }
+
+        if (templates.Count >= 1)
+        {
+            for (var i = 0; i < 10; i++)
+            {
+                templates.Add(templates.Last());
+            }
         }
     }
 

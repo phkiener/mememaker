@@ -1,8 +1,21 @@
-<ul>
-    @foreach (var template in Templates)
+<InputText @bind-Value="searchFilter" @bind-Value:after="@ApplyFilter"  />
+
+<main>
+    @foreach (var template in filteredTemplates)
     {
-        <li>
-            <button type="button" @onclick="@(() => OnTemplateSelected.InvokeAsync(template))">@template.Title</button>
-        </li>
+        <article>
+            <div>
+                <img src="@template.ImageUrl" alt="@template.Id">
+            </div>
+
+            <header>
+                @template.Title
+            </header>
+            <footer>
+                <button type="button" @onclick="@(() => OnTemplateSelected.InvokeAsync(template))">
+                    Caption this
+                </button>
+            </footer>
+        </article>
     }
-</ul>
+</main>

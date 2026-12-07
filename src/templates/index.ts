@@ -1,28 +1,50 @@
-import type { Template } from "./types";
-export type { Template } from "./types";
+import type { Template } from "./types.ts";
 
-export async function fetchTemplates(): Promise<Template[]> {
-    const response = await fetch(`${import.meta.env.BASE_URL}/index.json`);
-    const entryResponse = await response.json() as { ids: string[] };
+export type {
+    Template,
+    Caption,
+    TextStyle,
+    Position,
+    TextTransform,
+    FontEffect,
+    VerticalAlignment,
+    HorizontalAlignment
+} from "./types.ts";
 
-    const templates: Template[] = [];
-    for (const id of entryResponse.ids) {
-        const template = await fetchTemplate(id);
-        if (template) {
-            templates.push(template);
-        }
+let cachedTemplates: Template[] | undefined = undefined;
+
+export async function loadTemplates(): Promise<Template[]> {
+    if (cachedTemplates) {
+        return cachedTemplates;
     }
 
-    return templates;
+    const indexResponse = await fetch(`${import.meta.env.BASE_URL}/index.json`);
+    if (!indexResponse.ok) {
+        console.error(`Could not load index of templates: ${indexResponse.status}`);
+        return [];
+    }
+
+    const readTemplates: Template[] = [];
+    const templateIds = await indexResponse.json() as { ids: string[] };
+    for (const id of templateIds.ids) {
+        const manifestPath = `${import.meta.env.BASE_URL}/${id}/`;
+        const templateManifest = await fetch(`${manifestPath}/manifest.json`);
+
+        if (!templateManifest.ok) {
+            console.error(`Could not load manifest for template ${id}: ${templateManifest.status}`);
+            continue;
+        }
+
+        const manifest = await templateManifest.json() as Template;
+        readTemplates.push({ ...manifest, imageUrl: manifestPath + manifest.imageUrl });
+    }
+
+    cachedTemplates = readTemplates;
+    return readTemplates;
 }
 
-export async function fetchTemplate(id: string): Promise<Template | null> {
-    const response = await fetch(`${import.meta.env.BASE_URL}/${id}/content.json`);
-    if (response.ok) {
-        const template = await response.json() as Template;
+export async function loadTemplate(id: string): Promise<Template | undefined> {
+    const templates = await loadTemplates();
 
-        return { ...template, image: `${import.meta.env.BASE_URL}/${template.image}` }
-    }
-
-    return null;
+    return templates.find(t => t.id == id);
 }

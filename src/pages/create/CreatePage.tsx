@@ -3,6 +3,7 @@ import { NavLink } from "react-router";
 import { useState } from "react";
 import CaptionControl from "./CaptionControl";
 import classes from "./CreatePage.module.css";
+import { Button } from "@/components/ui/button.tsx";
 
 export default function CreatePage() {
     const data = Loader.useData();
@@ -26,6 +27,8 @@ export default function CreatePage() {
             </section>
             <section className={classes.controls}>
                 {template.captions.map(c => <CaptionControl key={c.label} caption={c} />)}
+
+                <Button>Click me</Button>
             </section>
         </main>
         <footer></footer>

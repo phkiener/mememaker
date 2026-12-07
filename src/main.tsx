@@ -1,25 +1,12 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter, Routes, Route } from "react-router";
-
-import Layout from "./layout.tsx";
-import List from './pages/list';
-import Caption from "./pages/caption";
-import NotFound from './pages/notFound.tsx';
-
-import './main.css';
+import { createBrowserRouter, RouterProvider, } from "react-router";
+import routes from "./pages";
 
 const rootElement = document.getElementById('app')!;
 
+const router = createBrowserRouter(routes, { basename: import.meta.env.BASE_URL });
 createRoot(rootElement).render(
     <StrictMode>
-        <Layout>
-            <BrowserRouter basename={`/${import.meta.env.BASE_URL}`}>
-                <Routes>
-                    <Route path="/" element={ <List /> } />
-                    <Route path="/caption/:id" element={ <Caption /> } />
-                    <Route path="*" element={ <NotFound /> } />
-                </Routes>
-            </BrowserRouter>
-        </Layout>
+        <RouterProvider router={router} />
     </StrictMode>);

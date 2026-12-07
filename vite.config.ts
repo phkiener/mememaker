@@ -1,12 +1,14 @@
+import path from "path"
+import tailwindcss from "@tailwindcss/vite"
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-    plugins: [react()],
-    base: "/mememaker",
-    css: {
-        modules: {
-            localsConvention: "camelCaseOnly"
-        }
-    }
+    plugins: [react(), tailwindcss()],
+    resolve: {
+        alias: {
+            "@": path.resolve(import.meta.dirname, "./src"),
+        },
+    },
+    base: "/mememaker"
 });

@@ -1,0 +1,8 @@
+<ul>
+    @foreach (var template in Templates)
+    {
+        <li>
+            <button type="button" @onclick="@(() => OnTemplateSelected.InvokeAsync(template))">@template.Title</button>
+        </li>
+    }
+</ul>

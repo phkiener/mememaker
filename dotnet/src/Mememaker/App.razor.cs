@@ -5,9 +5,10 @@ namespace Mememaker;
 
 public sealed partial class App(HttpClient httpClient) : ComponentBase
 {
-    private TemplateIndex index = new([]);
-    private List<Template> templates = [];
+    private readonly List<Template> templates = [];
+
     private bool fetchingFailed = false;
+    private Template? selectedTemplate;
 
     protected override async Task OnInitializedAsync()
     {
@@ -16,7 +17,6 @@ public sealed partial class App(HttpClient httpClient) : ComponentBase
             var fetchedIndex = await httpClient.GetFromJsonAsync<TemplateIndex>("memes/index.json");
             if (fetchedIndex != null)
             {
-                index = fetchedIndex;
                 templates.Clear();
 
                 foreach (var id in fetchedIndex.Ids)
@@ -40,4 +40,9 @@ public sealed partial class App(HttpClient httpClient) : ComponentBase
     }
 
     private sealed record TemplateIndex(string[] Ids);
+
+    private void SelectTemplate(Template template)
+    {
+        selectedTemplate = template;
+    }
 }

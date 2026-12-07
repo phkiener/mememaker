@@ -1,12 +1,17 @@
-﻿@if (fetchingFailed)
+﻿
+@if (fetchingFailed)
 {
     <p>Fetching data failed</p>
     return;
 }
 
-<ul>
-    @foreach (var template in templates)
-    {
-        <li @key="template.Id">@template.Id</li>
-    }
-</ul>
+@if (selectedTemplate is null)
+{
+    <ListPage Templates="@templates" OnTemplateSelected="@SelectTemplate" />
+}
+else
+{
+    <p>You have chosen a template. Teehee.</p>
+
+    <button type="button" @onclick=@(() => selectedTemplate = null)>Go back</button>
+}

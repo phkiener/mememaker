@@ -1,0 +1,34 @@
+header {
+    box-sizing: border-box;
+    height: 72px;
+
+    & > h2 {
+        margin: 0;
+    }
+}
+
+main {
+    box-sizing: border-box;
+    height: calc(100dvh - 80px);
+}
+
+#preview {
+    height: 100%;
+
+    & > img {
+        anchor-name: --image;
+
+        max-height: 100%;
+        max-width: 100%;
+        object-fit: contain;
+    }
+
+    & > svg {
+        position: absolute;
+        position-anchor: --image;
+        position-area: span-all;
+
+        height: anchor-size();
+        width: anchor-size();
+    }
+}

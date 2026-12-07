@@ -11,7 +11,5 @@
 }
 else
 {
-    <p>You have chosen a template. Teehee.</p>
-
-    <button type="button" @onclick=@(() => selectedTemplate = null)>Go back</button>
+    <CaptionPage Template="@selectedTemplate" OnFinish="@(() => selectedTemplate = null)" />
 }

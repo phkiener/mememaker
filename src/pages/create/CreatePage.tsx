@@ -2,8 +2,8 @@ import Loader from "./CreatePage.loader";
 import { NavLink } from "react-router";
 import { useState } from "react";
 import CaptionControl from "./CaptionControl";
-import classes from "./CreatePage.module.css";
-import { Button } from "@/components/ui/button.tsx";
+import { buttonVariants } from "@/components/ui/button.tsx";
+import * as Lucide from "lucide-react";
 
 export default function CreatePage() {
     const data = Loader.useData();
@@ -15,20 +15,21 @@ export default function CreatePage() {
     const [template, setTemplate] = useState(data);
 
     return (<>
-        <header className={classes.header}>
-            <h2>{data.title}</h2>
+        <header className="h-16 bg-neutral-950 p-4 text-neutral-200 flex items-center gap-2 select-none">
+            <h2 className="text-3xl font-medium tracking-light text-neutral-300">{data.title}</h2>
 
-            <NavLink to="/">All templates</NavLink>
+            <NavLink to="/" className={buttonVariants({ variant: "link" })}>
+                <Lucide.ArrowLeft />
+                All templates
+            </NavLink>
         </header>
 
-        <main className={classes.main}>
-            <section className={classes.preview}>
-                <img src={template.imageUrl} alt={template.id} />
+        <main className="border-box max-h-screen absolute inset-0 flex mt-24 mb-8 mx-8 flex flex-row gap-8">
+            <section className="max-h-full">
+                <img src={template.imageUrl} alt={template.id} className="w-full h-full object-contain" />
             </section>
-            <section className={classes.controls}>
+            <section className="grow flex flex-col gap-4 items-stretch pr-4 overflow-y-auto">
                 {template.captions.map(c => <CaptionControl key={c.label} caption={c} />)}
-
-                <Button>Click me</Button>
             </section>
         </main>
         <footer></footer>

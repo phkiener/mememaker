@@ -24,7 +24,7 @@
       "textTransform": "upper",
       "textStyle": {
         "fontFamily": "Impact",
-        "fontSize": 12,
+        "fontSize": 10,
         "fontColor": "#FFFFFF",
 
         "fontEffect": "outline",
@@ -50,7 +50,7 @@
       "textTransform": "upper",
       "textStyle": {
         "fontFamily": "Impact",
-        "fontSize": 12,
+        "fontSize": 10,
         "fontColor": "#FFFFFF",
 
         "fontEffect": "outline",

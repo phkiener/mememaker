@@ -2,7 +2,7 @@ import type { Caption } from "@/templates";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion.tsx";
 import { Input } from "@/components/ui/input.tsx";
 import { Separator } from "@/components/ui/separator.tsx";
-import { Field, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "@/components/ui/field.tsx";
+import { Field, FieldGroup, FieldLabel } from "@/components/ui/field.tsx";
 import * as Lucide from "lucide-react";
 import { ButtonGroup } from "@/components/ui/button-group.tsx";
 import { Toggle } from "@/components/ui/toggle.tsx";

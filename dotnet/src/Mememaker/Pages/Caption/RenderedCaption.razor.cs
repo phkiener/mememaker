@@ -42,6 +42,16 @@ public sealed partial class RenderedCaption : ComponentBase, IDisposable
 
     private void PrepareTextContent()
     {
+        Func<string, string> textTransform = Caption.TextTransform switch
+        {
+            TextTransform.Uppercase => static x => x.ToUpperInvariant(),
+            TextTransform.Lowercase => static x => x.ToLowerInvariant(),
+            TextTransform.AlternateCase => AlternateCase,
+            _ => static x => x
+        };
+
+        textSpans = textTransform(Caption.Content).Split('\n');
+
         textAttributes = [];
 
         textAttributes["font-family"] = Caption.FontFamily;
@@ -108,16 +118,6 @@ public sealed partial class RenderedCaption : ComponentBase, IDisposable
                 .Select(i => 0m - (textSpans.Length - 1 - i))
                 .ToArray();
         }
-
-        Func<string, string> textTransform = Caption.TextTransform switch
-        {
-            TextTransform.Uppercase => static x => x.ToUpperInvariant(),
-            TextTransform.Lowercase => static x => x.ToLowerInvariant(),
-            TextTransform.AlternateCase => AlternateCase,
-            _ => static x => x
-        };
-
-        textSpans = textTransform(Caption.Content).Split('\n');
 
 
     }

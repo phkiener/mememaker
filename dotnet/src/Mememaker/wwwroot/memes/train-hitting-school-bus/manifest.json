@@ -18,7 +18,7 @@
         "rotation": 0
       },
 
-      "horizontalAlignment": "middle",
+      "horizontalAlignment": "center",
       "verticalAlignment": "center",
 
       "textStyle": {
@@ -26,7 +26,7 @@
         "fontSize": 72,
 
         "textEffect": "outline",
-        "textTransform": "upper",
+        "textTransform": "uppercase",
 
         "textColor": "#FFFFFF",
         "effectColor": "#000000"
@@ -45,7 +45,7 @@
         "rotation": 0
       },
 
-      "horizontalAlignment": "middle",
+      "horizontalAlignment": "center",
       "verticalAlignment": "center",
 
       "textStyle": {
@@ -53,7 +53,7 @@
         "fontSize": 72,
 
         "textEffect": "outline",
-        "textTransform": "upper",
+        "textTransform": "uppercase",
 
         "textColor": "#FFFFFF",
         "effectColor": "#000000"

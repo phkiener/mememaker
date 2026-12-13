@@ -4,4 +4,5 @@ public sealed record Template(
     string Id,
     string Title,
     string[] Tags,
-    string ImageUrl);
+    string ImageUrl,
+    Caption[] Captions);

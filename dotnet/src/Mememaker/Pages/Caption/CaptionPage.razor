@@ -11,6 +11,9 @@
     </section>
 
     <section id="controls">
-
+        @foreach (var caption in captions)
+        {
+            <CaptionSettings Caption="@caption" @key="@caption.Label" />
+        }
     </section>
 </main>

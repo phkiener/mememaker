@@ -1,7 +1,7 @@
 using Mememaker.Templates;
 using Microsoft.AspNetCore.Components;
 
-namespace Mememaker.Pages;
+namespace Mememaker.Pages.List;
 
 public sealed partial class ListPage : ComponentBase
 {

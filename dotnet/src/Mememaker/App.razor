@@ -1,7 +1,9 @@
-﻿
-@if (fetchingFailed)
+﻿@using Mememaker.Pages.Caption
+@using Mememaker.Pages.List
+
+@if (fetchingFailed is not null)
 {
-    <p>Fetching data failed</p>
+    <p>Fetching data failed: @fetchingFailed</p>
     return;
 }
 

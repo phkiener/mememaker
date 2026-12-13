@@ -2,7 +2,7 @@ using Mememaker.Templates;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 
-namespace Mememaker.Pages;
+namespace Mememaker.Pages.Caption;
 
 public sealed partial class CaptionPage(IJSRuntime browser) : ComponentBase
 {
@@ -16,6 +16,13 @@ public sealed partial class CaptionPage(IJSRuntime browser) : ComponentBase
     [Parameter]
     [EditorRequired]
     public required EventCallback OnFinish { get; set; }
+
+    private List<CaptionViewModel> captions = [];
+
+    protected override void OnParametersSet()
+    {
+        captions = Template.Captions.Select(t => new CaptionViewModel(t)).ToList();
+    }
 
     private async Task HandleImageLoaded()
     {

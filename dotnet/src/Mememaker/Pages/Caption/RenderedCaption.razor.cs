@@ -47,11 +47,17 @@ public sealed partial class RenderedCaption : ComponentBase, IDisposable
         textAttributes["font-family"] = Caption.FontFamily;
         textAttributes["font-size"] = Caption.FontSize;
         textAttributes["fill"] = Caption.TextColor;
+        textAttributes["stroke"] = "none";
 
         if (Caption.TextEffect is TextEffect.Outline)
         {
             textAttributes["stroke"] = Caption.EffectColor;
             textAttributes["stroke-width"] = "2px";
+        }
+
+        if (Caption.TextEffect is TextEffect.Shadow)
+        {
+            textAttributes["filter"] = $"drop-shadow(2px 2px 2px {Caption.EffectColor})";
         }
 
         spanAttributes = [];

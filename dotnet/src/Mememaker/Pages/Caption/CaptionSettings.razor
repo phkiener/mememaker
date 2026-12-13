@@ -1,3 +1,4 @@
+@using Mememaker.Templates
 <details>
     <summary>
         <span>@Caption.Label</span>
@@ -7,6 +8,38 @@
             Visible
         </label>
 
-        <InputTextArea @bind-Value="@Caption.Content" />
+        <textarea @bind="@Caption.Content" @bind:event="oninput">@Caption.Content</textarea>
     </summary>
+
+    <fieldset>
+        <select @bind="@Caption.FontFamily" @bind:event="onchange">
+            <option>Impact</option>
+            <option>Arial</option>
+            <option>Comic Sans MS</option>
+            <option>Consolas</option>
+        </select>
+
+        <input type="number" @bind="@Caption.FontSize" @bind:event="onchange">
+        <input type="color" @bind="@Caption.TextColor" @bind:event="oninput">
+
+        <br/>
+
+        <select @bind="Caption.TextEffect" @bind:event="onchange">
+            <option value="@TextEffect.Outline">Outline</option>
+            <option value="@TextEffect.Shadow">Shadow</option>
+            <option value="@TextEffect.Background">Background</option>
+            <option value="@TextEffect.None">None</option>
+        </select>
+
+        <input type="color" @bind="@Caption.EffectColor" @bind:event="oninput">
+
+        <br/>
+
+        <select @bind="Caption.TextTransform" @bind:event="onchange">
+            <option value="@TextTransform.Uppercase">UPPER</option>
+            <option value="@TextTransform.Lowercase">lower</option>
+            <option value="@TextTransform.AlternateCase">aLtErNaTe</option>
+            <option value="@TextTransform.OriginalCase">Original</option>
+        </select>
+    </fieldset>
 </details>

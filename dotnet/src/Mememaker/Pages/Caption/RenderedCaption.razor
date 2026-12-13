@@ -31,7 +31,6 @@
      height="@(Caption.Bottom - Caption.Top)"
      transform="rotate(@Caption.Rotation)"
      transform-origin="center">
-    <text y="50%" x="50%" text-anchor="middle" dominant-baseline="middle" font-family="@Caption.FontFamily" font-size="@Caption.FontSize">
-        @Caption.Content
-    </text>
+
+    <text @attributes="@textAttributes">@Caption.Content</text>
 </svg>

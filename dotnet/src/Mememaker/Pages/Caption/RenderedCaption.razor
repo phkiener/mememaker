@@ -1,0 +1,37 @@
+<svg class="container"
+     x="@(Caption.Left - containerMargin)"
+     y="@(Caption.Top - containerMargin)"
+     width="@(Caption.Right - Caption.Left + 2 * containerMargin)"
+     height="@(Caption.Bottom - Caption.Top + 2 * containerMargin)"
+     transform="rotate(@Caption.Rotation)"
+     transform-origin="center">
+    <rect class="outline" />
+
+    <rect class="handle resize nw" />
+    <rect class="handle resize n" />
+    <rect class="handle resize ne" />
+
+    <rect class="handle resize e" />
+    <rect class="handle resize w" />
+
+    <rect class="handle resize sw" />
+    <rect class="handle resize s" />
+    <rect class="handle resize se" />
+
+    <rect class="handle rotate n" />
+    <rect class="handle rotate e" />
+    <rect class="handle rotate s" />
+    <rect class="handle rotate w" />
+</svg>
+
+<svg class="content"
+     x="@(Caption.Left)"
+     y="@(Caption.Top)"
+     width="@(Caption.Right - Caption.Left)"
+     height="@(Caption.Bottom - Caption.Top)"
+     transform="rotate(@Caption.Rotation)"
+     transform-origin="center">
+    <text y="50%" x="50%" text-anchor="middle" dominant-baseline="middle" font-family="@Caption.FontFamily" font-size="@Caption.FontSize">
+        @Caption.Content
+    </text>
+</svg>

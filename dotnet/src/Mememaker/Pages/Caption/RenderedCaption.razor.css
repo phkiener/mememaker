@@ -1,0 +1,40 @@
+svg.container {
+    --offset: 8px;
+    display: none;
+}
+
+svg:hover .container {
+    display: initial;
+}
+
+rect.outline {
+    x: calc(0% + var(--offset));
+    y: calc(0% + var(--offset));
+
+    height: calc(100% - 2 * var(--offset));
+    width: calc(100% - 2 * var(--offset));
+
+    fill: none;
+    stroke: black;
+    stroke-width: 2px;
+}
+
+rect.handle.resize {
+    --size: 8px;
+
+    width: var(--size);
+    height: var(--size);
+
+    fill: black;
+    stroke: none;
+
+    &.dummy {}
+
+    &.nw, &.n, &.ne { x: calc(0% + var(--offset) - 0.5 * var(--size)); }
+    &.w, &.e        { x: calc(50% - 0.5 * var(--size)); }
+    &.sw, &.s, &.se { x: calc(100% - var(--offset) - 0.5 * var(--size)); }
+
+    &.nw, &.w, &.sw { y: calc(0% + var(--offset) - 0.5 * var(--size)); }
+    &.n, &.s        { y: calc(50% - 0.5 * var(--size)); }
+    &.ne, &.e, &.se { y: calc(100% - var(--offset) - 0.5 * var(--size)); }
+}

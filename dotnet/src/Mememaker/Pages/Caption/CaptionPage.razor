@@ -7,7 +7,12 @@
 <main>
     <section id="preview">
         <img src="@Template.ImageUrl" alt="Template" @onload="@HandleImageLoaded">
-        <svg viewBox="0 0 @imageWidth @imageHeight"></svg>
+        <svg viewBox="0 0 @imageWidth @imageHeight">
+            @foreach (var caption in captions)
+            {
+                <RenderedCaption Caption="@caption" @key="@caption.Label" />
+            }
+        </svg>
     </section>
 
     <section id="controls">

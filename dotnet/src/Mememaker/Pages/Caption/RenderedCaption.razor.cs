@@ -67,10 +67,46 @@ public sealed partial class RenderedCaption : ComponentBase, IDisposable
             spanAttributes["x"] = "50%";
         }
 
+        if (Caption.HorizontalAlignment is HorizontalAlignment.Left)
+        {
+            spanAttributes["text-anchor"] = "start";
+            spanAttributes["x"] = "0";
+        }
+
+        if (Caption.HorizontalAlignment is HorizontalAlignment.Right)
+        {
+            spanAttributes["text-anchor"] = "end";
+            spanAttributes["x"] = "100%";
+        }
+
         if (Caption.VerticalAlignment is VerticalAlignment.Center)
         {
             spanAttributes["dominant-baseline"] = "middle";
             spanAttributes["y"] = "50%";
+
+            spanOffsets = Enumerable.Range(0, textSpans.Length)
+                .Select(i => i - (textSpans.Length - 1) / 2m)
+                .ToArray();
+        }
+
+        if (Caption.VerticalAlignment is VerticalAlignment.Top)
+        {
+            spanAttributes["dominant-baseline"] = "text-top";
+            spanAttributes["y"] = "0";
+
+            spanOffsets = Enumerable.Range(0, textSpans.Length)
+                .Select(decimal.CreateSaturating)
+                .ToArray();
+        }
+
+        if (Caption.VerticalAlignment is VerticalAlignment.Bottom)
+        {
+            spanAttributes["dominant-baseline"] = "text-bottom";
+            spanAttributes["y"] = "100%";
+
+            spanOffsets = Enumerable.Range(0, textSpans.Length)
+                .Select(i => 0m - (textSpans.Length - 1 - i))
+                .ToArray();
         }
 
         Func<string, string> textTransform = Caption.TextTransform switch
@@ -82,9 +118,8 @@ public sealed partial class RenderedCaption : ComponentBase, IDisposable
         };
 
         textSpans = textTransform(Caption.Content).Split('\n');
-        spanOffsets = Enumerable.Range(0, textSpans.Length)
-            .Select(i => i - (textSpans.Length - 1) / 2m)
-            .ToArray();
+
+
     }
 
     public void Dispose()

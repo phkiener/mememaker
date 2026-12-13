@@ -41,5 +41,19 @@
             <option value="@TextTransform.AlternateCase">aLtErNaTe</option>
             <option value="@TextTransform.OriginalCase">Original</option>
         </select>
+
+        <br/>
+
+        <select @bind="Caption.HorizontalAlignment" @bind:event="onchange">
+            <option value="@HorizontalAlignment.Left">Left</option>
+            <option value="@HorizontalAlignment.Center">Center</option>
+            <option value="@HorizontalAlignment.Right">Right</option>
+        </select>
+
+        <select @bind="Caption.VerticalAlignment" @bind:event="onchange">
+            <option value="@VerticalAlignment.Top">Top</option>
+            <option value="@VerticalAlignment.Center">Center</option>
+            <option value="@VerticalAlignment.Bottom">Bottom</option>
+        </select>
     </fieldset>
 </details>

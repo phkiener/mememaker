@@ -38,3 +38,7 @@ rect.handle.resize {
     &.n, &.s        { y: calc(50% - 0.5 * var(--size)); }
     &.ne, &.e, &.se { y: calc(100% - var(--offset) - 0.5 * var(--size)); }
 }
+
+svg.content {
+    user-select: none;
+}

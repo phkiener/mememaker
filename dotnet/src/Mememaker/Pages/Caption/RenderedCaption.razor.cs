@@ -10,6 +10,9 @@ public sealed partial class RenderedCaption : ComponentBase, IDisposable
 
     private CaptionViewModel? subscribedCaption;
     private Dictionary<string, object?> textAttributes = [];
+    private Dictionary<string, object?> spanAttributes = [];
+    private decimal[] spanOffsets = [];
+    private string[] textSpans = [];
 
     [Parameter]
     [EditorRequired]
@@ -28,39 +31,54 @@ public sealed partial class RenderedCaption : ComponentBase, IDisposable
             subscribedCaption = Caption;
         }
 
-        DetermineTextAttributes();
+        PrepareTextContent();
     }
 
     private void OnCaptionChanged(object? sender, PropertyChangedEventArgs args)
     {
-        DetermineTextAttributes();
+        PrepareTextContent();
         StateHasChanged();
     }
 
-    private void DetermineTextAttributes()
+    private void PrepareTextContent()
     {
         textAttributes = [];
+
         textAttributes["font-family"] = Caption.FontFamily;
         textAttributes["font-size"] = Caption.FontSize;
         textAttributes["fill"] = Caption.TextColor;
-
-        if (Caption.HorizontalAlignment is HorizontalAlignment.Center)
-        {
-            textAttributes["text-anchor"] = "middle";
-            textAttributes["x"] = "50%";
-        }
-
-        if (Caption.VerticalAlignment is VerticalAlignment.Center)
-        {
-            textAttributes["dominant-baseline"] = "middle";
-            textAttributes["y"] = "50%";
-        }
 
         if (Caption.TextEffect is TextEffect.Outline)
         {
             textAttributes["stroke"] = Caption.EffectColor;
             textAttributes["stroke-width"] = "2px";
         }
+
+        spanAttributes = [];
+        if (Caption.HorizontalAlignment is HorizontalAlignment.Center)
+        {
+            spanAttributes["text-anchor"] = "middle";
+            spanAttributes["x"] = "50%";
+        }
+
+        if (Caption.VerticalAlignment is VerticalAlignment.Center)
+        {
+            spanAttributes["dominant-baseline"] = "middle";
+            spanAttributes["y"] = "50%";
+        }
+
+        Func<string, string> textTransform = Caption.TextTransform switch
+        {
+            TextTransform.Uppercase => static x => x.ToUpperInvariant(),
+            TextTransform.Lowercase => static x => x.ToLowerInvariant(),
+            TextTransform.AlternateCase => AlternateCase,
+            _ => static x => x
+        };
+
+        textSpans = textTransform(Caption.Content).Split('\n');
+        spanOffsets = Enumerable.Range(0, textSpans.Length)
+            .Select(i => i - (textSpans.Length - 1) / 2m)
+            .ToArray();
     }
 
     public void Dispose()
@@ -69,5 +87,17 @@ public sealed partial class RenderedCaption : ComponentBase, IDisposable
         {
             subscribedCaption.PropertyChanged -= OnCaptionChanged;
         }
+    }
+
+    private static string AlternateCase(string input)
+    {
+        var characters = input.ToCharArray();
+        for (var i = 0; i < characters.Length; ++i)
+        {
+            ref var current = ref characters[i];
+            current = i % 2 is 1 ? char.ToUpperInvariant(current) : char.ToLowerInvariant(current);
+        }
+
+        return new string(characters);
     }
 }

@@ -32,5 +32,13 @@
      transform="rotate(@Caption.Rotation)"
      transform-origin="center">
 
-    <text @attributes="@textAttributes">@Caption.Content</text>
+    <text @attributes="@textAttributes">
+        @for (var i = 0; i < textSpans.Length; i++)
+        {
+            var offset = spanOffsets[i];
+            var span = textSpans[i];
+
+            <tspan dy="@(offset)lh" @attributes="spanAttributes">@span</tspan>
+        }
+    </text>
 </svg>

@@ -12,6 +12,15 @@
     </summary>
 
     <fieldset>
+
+        <input type="number" @bind="@Caption.Top" @bind:event="oninput">
+        <input type="number" @bind="@Caption.Left" @bind:event="oninput">
+        <input type="number" @bind="@Caption.Right" @bind:event="oninput">
+        <input type="number" @bind="@Caption.Bottom" @bind:event="oninput">
+        <input type="number" @bind="@Caption.Rotation" @bind:event="oninput">
+
+        <br/>
+
         <select @bind="@Caption.FontFamily" @bind:event="onchange">
             <option>Impact</option>
             <option>Arial</option>

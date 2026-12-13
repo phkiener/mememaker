@@ -10,7 +10,7 @@
      width="@(Caption.Right - Caption.Left + 2 * containerMargin)"
      height="@(Caption.Bottom - Caption.Top + 2 * containerMargin)"
      transform="rotate(@Caption.Rotation)"
-     transform-origin="center">
+     transform-origin="@(Caption.Right - ((Caption.Right - Caption.Left) / 2)) @(Caption.Bottom - ((Caption.Bottom - Caption.Top) / 2))">
     <rect class="outline" />
 
     <rect class="handle resize nw" />
@@ -36,7 +36,7 @@
      width="@(Caption.Right - Caption.Left)"
      height="@(Caption.Bottom - Caption.Top)"
      transform="rotate(@Caption.Rotation)"
-     transform-origin="center">
+     transform-origin="@(Caption.Right - ((Caption.Right - Caption.Left) / 2)) @(Caption.Bottom - ((Caption.Bottom - Caption.Top) / 2))">
 
     @if (Caption.TextEffect is TextEffect.Background)
     {

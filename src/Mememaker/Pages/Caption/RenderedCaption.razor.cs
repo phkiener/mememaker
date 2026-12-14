@@ -6,7 +6,7 @@ namespace Mememaker.Pages.Caption;
 
 public sealed partial class RenderedCaption : ComponentBase, IDisposable
 {
-    private const int containerMargin = 8;
+    private const int containerMargin = 24;
 
     private CaptionViewModel? subscribedCaption;
     private Dictionary<string, object?> textAttributes = [];

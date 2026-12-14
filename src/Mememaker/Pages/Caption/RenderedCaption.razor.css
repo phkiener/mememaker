@@ -1,5 +1,5 @@
 svg.container {
-    --offset: 8px;
+    --offset: 24px;
     display: none;
 }
 
@@ -17,18 +17,18 @@ rect.outline {
     fill: none;
     stroke: black;
     stroke-width: 2px;
+    stroke-dasharray: 8 4;
 }
 
 rect.handle.resize {
-    --size: 8px;
+    --size: 10px;
 
     width: var(--size);
     height: var(--size);
 
     fill: black;
-    stroke: none;
-
-    &.dummy {}
+    stroke: white;
+    stroke-width: 1px;
 
     &.nw, &.n, &.ne { x: calc(0% + var(--offset) - 0.5 * var(--size)); }
     &.w, &.e        { x: calc(50% - 0.5 * var(--size)); }
@@ -38,6 +38,22 @@ rect.handle.resize {
     &.n, &.s        { y: calc(50% - 0.5 * var(--size)); }
     &.ne, &.e, &.se { y: calc(100% - var(--offset) - 0.5 * var(--size)); }
 }
+
+circle.handle.rotate {
+    --size: 5px;
+
+    r: var(--size);
+
+    fill: black;
+    stroke: white;
+    stroke-width: 1px;
+
+    &.n { cx: calc(0% + var(--size)); cy: 50%; }
+    &.w { cx: 50%; cy: calc(0% + var(--size)); }
+    &.e { cx: 50%; cy: calc(100% - var(--size)); }
+    &.s { cx: calc(100% - var(--size)); cy: 50%; }
+}
+
 
 svg.content {
     user-select: none;

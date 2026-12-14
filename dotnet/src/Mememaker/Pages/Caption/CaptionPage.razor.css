@@ -1,15 +1,9 @@
-header {
-    box-sizing: border-box;
-    height: 72px;
-
-    & > h2 {
-        margin: 0;
-    }
-}
-
 main {
     box-sizing: border-box;
-    height: calc(100dvh - 80px);
+    height: calc(100dvh - 3rem);
+
+    padding-block: 1rem;
+    padding-inline: 2rem;
 
     display: flex;
     flex-direction: row;

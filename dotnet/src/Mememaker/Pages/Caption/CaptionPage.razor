@@ -1,8 +1,4 @@
-<header>
-    <h2>@Template.Title</h2>
-
-    <button type="button" @onclick="@(() => OnFinish.InvokeAsync())">Go back</button>
-</header>
+<PageHeader Title="@Template.Title" OnBackClick="@OnFinish" />
 
 <main>
     <section id="preview">

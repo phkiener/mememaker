@@ -1,0 +1,49 @@
+header {
+    display: flex;
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: start;
+    gap: 1rem;
+
+    box-sizing: border-box;
+    width: 100dvw;
+    height: 3rem;
+
+    margin: 0 auto;
+    padding: .5rem 1rem;
+
+    user-select: none;
+
+    background-color: light-dark(var(--color-gray-300), var(--color-gray-800));
+    border-bottom: 1px solid currentColor;
+}
+
+header > * {
+    display: inline-block;
+
+    margin: 0;
+    padding: 0;
+}
+
+header > h1 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    line-height: 0.8;
+}
+
+header > a {
+    font-size: .8rem;
+    font-weight: normal;
+    line-height: 1;
+
+    text-decoration: none;
+    color: currentColor;
+
+    cursor: pointer;
+
+    &:hover {
+        opacity: 0.9;
+        text-decoration: underline;
+    }
+}

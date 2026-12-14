@@ -5,7 +5,8 @@ fieldset {
     padding: 0;
 
     background-color: light-dark(var(--color-gray-300), var(--color-gray-800));
-    border: 1px solid light-dark(var(--color-gray-500), var(--color-gray-500));
+    border: none;
+    border-radius: 0.5rem;
 
     display: inline-flex;
     flex-direction: row;
@@ -17,8 +18,14 @@ input {
     display: none;
 }
 
-label:not(:first-of-type) {
-    border-left: 1px solid light-dark(var(--color-gray-500), var(--color-gray-500));
+label:first-of-type {
+    border-top-left-radius: 0.5rem;
+    border-bottom-left-radius: 0.5rem;
+}
+
+label:last-of-type {
+    border-top-right-radius: 0.5rem;
+    border-bottom-right-radius: 0.5rem;
 }
 
 label {
@@ -35,6 +42,8 @@ label {
     cursor: pointer;
     user-select: none;
 
+    border: 1px solid transparent;
+
     & > span {
         box-sizing: border-box;
         display: inline-block;
@@ -50,6 +59,7 @@ label {
     }
 
     &:has(:active, :checked) {
+        border: 1px solid light-dark(var(--color-gray-500), var(--color-gray-500));
         background-color: light-dark(var(--color-gray-200), var(--color-gray-900));
     }
 

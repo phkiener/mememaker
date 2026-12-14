@@ -1,10 +1,11 @@
 @using Mememaker.Templates
+
 <details>
     <summary>
         <span>@Caption.Label</span>
 
         <label>
-            <InputCheckbox @bind-Value="@Caption.Visible" />
+            <InputCheckbox @bind-Value="@Caption.Visible"/>
             Visible
         </label>
 
@@ -12,142 +13,145 @@
     </summary>
 
     <fieldset>
+        <LabeledControl Label="Position">
+            <input type="number" @bind="@Caption.Top" @bind:event="oninput">
+            <input type="number" @bind="@Caption.Left" @bind:event="oninput">
+            <input type="number" @bind="@Caption.Right" @bind:event="oninput">
+            <input type="number" @bind="@Caption.Bottom" @bind:event="oninput">
+            <input type="number" @bind="@Caption.Rotation" @bind:event="oninput">
+        </LabeledControl>
 
-        <input type="number" @bind="@Caption.Top" @bind:event="oninput">
-        <input type="number" @bind="@Caption.Left" @bind:event="oninput">
-        <input type="number" @bind="@Caption.Right" @bind:event="oninput">
-        <input type="number" @bind="@Caption.Bottom" @bind:event="oninput">
-        <input type="number" @bind="@Caption.Rotation" @bind:event="oninput">
+        <LabeledControl Label="Text">
+            <select @bind="@Caption.FontFamily" @bind:event="onchange">
+                <option>Impact</option>
+                <option>Arial</option>
+                <option>Comic Sans MS</option>
+                <option>Consolas</option>
+            </select>
 
-        <br/>
+            <input type="number" @bind="@Caption.FontSize" @bind:event="onchange">
 
-        <select @bind="@Caption.FontFamily" @bind:event="onchange">
-            <option>Impact</option>
-            <option>Arial</option>
-            <option>Comic Sans MS</option>
-            <option>Consolas</option>
-        </select>
+            <input type="color" @bind="@Caption.TextColor" @bind:event="oninput">
+            <input type="text" @bind="@Caption.TextColor" @bind:event="oninput">
 
-        <input type="number" @bind="@Caption.FontSize" @bind:event="onchange">
+            <SegmentedToggleButton @bind-Value="Caption.TextTransform" name="text-transform">
+                @switch (context)
+                {
+                    case TextTransform.Uppercase:
+                        @:ABC
+                        break;
 
-        <input type="color" @bind="@Caption.TextColor" @bind:event="oninput">
-        <input type="text" @bind="@Caption.TextColor" @bind:event="oninput">
+                    case TextTransform.Lowercase:
+                        @:abc
+                        break;
 
-        <br/>
+                    case TextTransform.AlternateCase:
+                        @:aBc
+                        break;
 
-        <SegmentedToggleButton @bind-Value="Caption.TextEffect" name="text-effect">
-            @switch (context)
-            {
-                case TextEffect.Outline:
-                    <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
-                        <text fill="white" x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="20"
-                              stroke="black" stroke-width="0.4">A</text>
-                    </svg>
-                    break;
+                    case TextTransform.OriginalCase:
+                        @:Abc
+                        break;
+                }
+            </SegmentedToggleButton>
+        </LabeledControl>
 
-                case TextEffect.Shadow:
-                    <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
-                        <text fill="white" x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="20"
-                              filter="drop-shadow(1 1 1 black)">A</text>
-                    </svg>
-                    break;
+        <div class="inline-field">
+            <LabeledControl Label="Alignment">
+                <SegmentedToggleButton @bind-Value="Caption.HorizontalAlignment" name="horizontal-alignment">
+                    @switch (context)
+                    {
+                        case HorizontalAlignment.Left:
+                            <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
+                                <path stroke="currentColor" stroke-width="1" d="M 0  2 h 12"/>
+                                <path stroke="currentColor" stroke-width="1" d="M 0  8 h  6"/>
+                                <path stroke="currentColor" stroke-width="1" d="M 0 14 h 12"/>
+                            </svg>
+                            break;
 
-                case TextEffect.Background:
-                    <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
-                        <rect fill="black" x="0" y="0" width="100%" height="100%" />
-                        <text fill="white" x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="20">A</text>
-                    </svg>
-                    break;
+                        case HorizontalAlignment.Center:
+                            <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
+                                <path stroke="currentColor" stroke-width="1" d="M 2  2 h 12"/>
+                                <path stroke="currentColor" stroke-width="1" d="M 5  8 h  6"/>
+                                <path stroke="currentColor" stroke-width="1" d="M 2 14 h 12"/>
+                            </svg>
+                            break;
 
-                case TextEffect.None:
-                    <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
-                        <text fill="white" x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="20">A</text>
-                    </svg>
-                    break;
-            }
-        </SegmentedToggleButton>
+                        case HorizontalAlignment.Right:
+                            <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
+                                <path stroke="currentColor" stroke-width="1" d="M 16  2 h -12"/>
+                                <path stroke="currentColor" stroke-width="1" d="M 16  8 h  -6"/>
+                                <path stroke="currentColor" stroke-width="1" d="M 16 14 h -12"/>
+                            </svg>
+                            break;
+                    }
+                </SegmentedToggleButton>
 
-        <input type="color" @bind="@Caption.EffectColor" @bind:event="oninput">
-        <input type="text" @bind="@Caption.EffectColor" @bind:event="oninput">
+                <SegmentedToggleButton @bind-Value="Caption.VerticalAlignment" name="vertical-alignment">
+                    @switch (context)
+                    {
+                        case VerticalAlignment.Top:
+                            <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
+                                <path stroke="currentColor" stroke-width="1" d="M 0 2 h 12"/>
+                                <path stroke="currentColor" stroke-width="1" d="M 0 6 h  6"/>
+                            </svg>
+                            break;
 
-        <br/>
+                        case VerticalAlignment.Center:
+                            <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
+                                <path stroke="currentColor" stroke-width="1" d="M 0  6 h 12"/>
+                                <path stroke="currentColor" stroke-width="1" d="M 0 10 h  6"/>
+                            </svg>
+                            break;
 
-        <SegmentedToggleButton @bind-Value="Caption.TextTransform" name="text-transform">
-            @switch (context)
-            {
-                case TextTransform.Uppercase:
-                    @:ABC
-                    break;
+                        case VerticalAlignment.Bottom:
+                            <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
+                                <path stroke="currentColor" stroke-width="1" d="M 0 10 h 12"/>
+                                <path stroke="currentColor" stroke-width="1" d="M 0 14 h  6"/>
+                            </svg>
+                            break;
+                    }
+                </SegmentedToggleButton>
+            </LabeledControl>
 
-                case TextTransform.Lowercase:
-                    @:abc
-                    break;
+            <LabeledControl Label="Text effect">
+                <SegmentedToggleButton @bind-Value="Caption.TextEffect" name="text-effect">
+                    @switch (context)
+                    {
+                        case TextEffect.Outline:
+                            <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
+                                <text fill="white" x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="20"
+                                      stroke="black" stroke-width="0.4">A
+                                </text>
+                            </svg>
+                            break;
 
-                case TextTransform.AlternateCase:
-                    @:aBc
-                    break;
+                        case TextEffect.Shadow:
+                            <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
+                                <text fill="white" x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="20"
+                                      filter="drop-shadow(1 1 1 black)">A
+                                </text>
+                            </svg>
+                            break;
 
-                case TextTransform.OriginalCase:
-                    @:Abc
-                    break;
-            }
-        </SegmentedToggleButton>
+                        case TextEffect.Background:
+                            <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
+                                <rect fill="black" x="0" y="0" width="100%" height="100%"/>
+                                <text fill="white" x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="20">A</text>
+                            </svg>
+                            break;
 
-        <br/>
+                        case TextEffect.None:
+                            <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
+                                <text fill="white" x="50%" y="50%" text-anchor="middle" dominant-baseline="central" font-size="20">A</text>
+                            </svg>
+                            break;
+                    }
+                </SegmentedToggleButton>
 
-        <SegmentedToggleButton @bind-Value="Caption.HorizontalAlignment" name="horizontal-alignment">
-            @switch (context)
-            {
-                case HorizontalAlignment.Left:
-                    <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
-                        <path stroke="currentColor" stroke-width="1" d="M 0  2 h 12" />
-                        <path stroke="currentColor" stroke-width="1" d="M 0  8 h  6" />
-                        <path stroke="currentColor" stroke-width="1" d="M 0 14 h 12" />
-                    </svg>
-                    break;
-
-                case HorizontalAlignment.Center:
-                    <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
-                        <path stroke="currentColor" stroke-width="1" d="M 2  2 h 12" />
-                        <path stroke="currentColor" stroke-width="1" d="M 5  8 h  6" />
-                        <path stroke="currentColor" stroke-width="1" d="M 2 14 h 12" />
-                    </svg>
-                    break;
-
-                case HorizontalAlignment.Right:
-                    <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
-                        <path stroke="currentColor" stroke-width="1" d="M 16  2 h -12" />
-                        <path stroke="currentColor" stroke-width="1" d="M 16  8 h  -6" />
-                        <path stroke="currentColor" stroke-width="1" d="M 16 14 h -12" />
-                    </svg>
-                    break;
-            }
-        </SegmentedToggleButton>
-
-        <SegmentedToggleButton @bind-Value="Caption.VerticalAlignment" name="vertical-alignment">
-            @switch (context)
-            {
-                case VerticalAlignment.Top:
-                    <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
-                        <path stroke="currentColor" stroke-width="1" d="M 0 2 h 12" />
-                        <path stroke="currentColor" stroke-width="1" d="M 0 6 h  6" />
-                    </svg>
-                    break;
-
-                case VerticalAlignment.Center:
-                    <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
-                        <path stroke="currentColor" stroke-width="1" d="M 0  6 h 12" />
-                        <path stroke="currentColor" stroke-width="1" d="M 0 10 h  6" />
-                    </svg>
-                    break;
-
-                case VerticalAlignment.Bottom:
-                    <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
-                        <path stroke="currentColor" stroke-width="1" d="M 0 10 h 12" />
-                        <path stroke="currentColor" stroke-width="1" d="M 0 14 h  6" />
-                    </svg>
-                    break;
-            }
-        </SegmentedToggleButton>
+                <input type="color" @bind="@Caption.EffectColor" @bind:event="oninput">
+                <input type="text" @bind="@Caption.EffectColor" @bind:event="oninput">
+            </LabeledControl>
+        </div>
     </fieldset>
 </details>

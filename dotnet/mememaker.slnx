@@ -1,6 +1,0 @@
-<Solution>
-  <Folder Name="/Additional Items/">
-    <File Path=".gitignore" />
-  </Folder>
-  <Project Path="src/Mememaker/Mememaker.csproj" />
-</Solution>

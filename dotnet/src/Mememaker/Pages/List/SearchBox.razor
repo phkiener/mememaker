@@ -1,0 +1,8 @@
+@inherits InputText
+
+<input name="@NameAttributeValue"
+       placeholder="Search for a template..."
+       @attributes="@AdditionalAttributes"
+       @bind="@CurrentValueAsString"
+       @bind:event="oninput"
+       type="search">

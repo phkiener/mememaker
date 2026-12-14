@@ -1,21 +1,16 @@
-<InputText @bind-Value="searchFilter" @bind-Value:after="@ApplyFilter"  />
+<PageHeader />
 
 <main>
-    @foreach (var template in filteredTemplates)
-    {
-        <article>
-            <div>
-                <img src="@template.ImageUrl" alt="@template.Id">
-            </div>
+    <SearchBox @bind-Value="searchFilter" @bind-Value:after="@ApplyFilter" />
 
-            <header>
-                @template.Title
-            </header>
-            <footer>
-                <button type="button" @onclick="@(() => OnTemplateSelected.InvokeAsync(template))">
-                    Caption this
-                </button>
-            </footer>
-        </article>
-    }
+    <h3>
+        @filteredTemplates.Count @(filteredTemplates.Count is 1 ? "Template" : "Templates")
+    </h3>
+
+    <TemplateGrid>
+        @foreach (var template in filteredTemplates)
+        {
+            <TemplateCard Template="template" OnClick="@OnTemplateSelected" />
+        }
+    </TemplateGrid>
 </main>

@@ -20,5 +20,12 @@
         {
             <CaptionSettings Caption="@caption" @key="@caption.Label" />
         }
+
+        @if (exportDialog is not null)
+        {
+            <button type="button" @onclick="@exportDialog.ShowExportAsync">Export</button>
+        }
     </section>
+
+    <ExportDialog @ref="@exportDialog" ImageSelector="#preview > img" CaptionSelector="#preview > svg" />
 </main>

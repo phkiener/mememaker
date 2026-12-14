@@ -18,6 +18,7 @@ public sealed partial class CaptionPage(IJSRuntime browser) : ComponentBase
     public required EventCallback OnFinish { get; set; }
 
     private List<CaptionViewModel> captions = [];
+    private ExportDialog? exportDialog;
 
     protected override void OnParametersSet()
     {

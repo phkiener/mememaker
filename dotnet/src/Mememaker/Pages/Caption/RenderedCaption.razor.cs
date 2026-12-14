@@ -101,7 +101,7 @@ public sealed partial class RenderedCaption : ComponentBase, IDisposable
 
         if (Caption.VerticalAlignment is VerticalAlignment.Top)
         {
-            spanAttributes["dominant-baseline"] = "text-top";
+            spanAttributes["dominant-baseline"] = "text-before-edge";
             spanAttributes["y"] = "0";
 
             spanOffsets = Enumerable.Range(0, textSpans.Length)
@@ -111,7 +111,7 @@ public sealed partial class RenderedCaption : ComponentBase, IDisposable
 
         if (Caption.VerticalAlignment is VerticalAlignment.Bottom)
         {
-            spanAttributes["dominant-baseline"] = "text-bottom";
+            spanAttributes["dominant-baseline"] = "text-after-edge";
             spanAttributes["y"] = "100%";
 
             spanOffsets = Enumerable.Range(0, textSpans.Length)

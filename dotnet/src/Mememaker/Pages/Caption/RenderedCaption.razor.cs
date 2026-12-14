@@ -91,7 +91,7 @@ public sealed partial class RenderedCaption : ComponentBase, IDisposable
 
         if (Caption.VerticalAlignment is VerticalAlignment.Center)
         {
-            spanAttributes["dominant-baseline"] = "middle";
+            spanAttributes["dominant-baseline"] = "central";
             spanAttributes["y"] = "50%";
 
             spanOffsets = Enumerable.Range(0, textSpans.Length)
@@ -133,10 +133,18 @@ public sealed partial class RenderedCaption : ComponentBase, IDisposable
     private static string AlternateCase(string input)
     {
         var characters = input.ToCharArray();
+        var upper = false;
+
         for (var i = 0; i < characters.Length; ++i)
         {
             ref var current = ref characters[i];
-            current = i % 2 is 1 ? char.ToUpperInvariant(current) : char.ToLowerInvariant(current);
+            if (char.IsWhiteSpace(current))
+            {
+                continue;
+            }
+
+            current = upper ? char.ToUpperInvariant(current) : char.ToLowerInvariant(current);
+            upper = !upper;
         }
 
         return new string(characters);

@@ -1,0 +1,26 @@
+@typeparam T
+@inherits InputBase<T>
+
+<fieldset>
+    @foreach (var value in Enum.GetValues<T>())
+    {
+        <label @key="value">
+            <input type="radio"
+                   name="@NameAttributeValue"
+                   value="@value"
+                   checked="@(Value.Equals(value))"
+                   @onchange="@HandleChange">
+
+            <span>
+                @if (ChildContent is not null)
+                {
+                    @ChildContent(value)
+                }
+                else
+                {
+                    @value
+                }
+            </span>
+        </label>
+    }
+</fieldset>

@@ -3,7 +3,7 @@ svg.container {
     display: none;
 }
 
-svg:hover .container {
+svg:hover .container, .container.highlight {
     display: initial;
 }
 

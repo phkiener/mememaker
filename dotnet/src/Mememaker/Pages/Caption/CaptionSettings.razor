@@ -1,6 +1,6 @@
 @using Mememaker.Templates
 
-<details>
+<details @onmouseenter="@(() => Caption.Highlighted = true)" @onmouseleave="@(() => Caption.Highlighted = false)">
     <summary>
         <span>@Caption.Label</span>
 
@@ -14,11 +14,20 @@
 
     <fieldset>
         <LabeledControl Label="Position">
-            <input type="number" @bind="@Caption.Top" @bind:event="oninput">
-            <input type="number" @bind="@Caption.Left" @bind:event="oninput">
-            <input type="number" @bind="@Caption.Right" @bind:event="oninput">
-            <input type="number" @bind="@Caption.Bottom" @bind:event="oninput">
-            <input type="number" @bind="@Caption.Rotation" @bind:event="oninput">
+            <span>Top:</span>
+            <input type="number" @bind="@Caption.Top" @bind:event="oninput" min="-100" max="9999" step="1">
+
+            <span>Left:</span>
+            <input type="number" @bind="@Caption.Left" @bind:event="oninput" min="-100" max="9999" step="1">
+
+            <span>Right:</span>
+            <input type="number" @bind="@Caption.Right" @bind:event="oninput" min="-100" max="9999" step="1">
+
+            <span>Bottom:</span>
+            <input type="number" @bind="@Caption.Bottom" @bind:event="oninput" min="-100" max="9999" step="1">
+
+            <span>Rotation:</span>
+            <input type="number" @bind="@Caption.Rotation" @bind:event="oninput" min="0" max="360" step="0.5">
         </LabeledControl>
 
         <LabeledControl Label="Text">
@@ -29,7 +38,7 @@
                 <option>Consolas</option>
             </select>
 
-            <input type="number" @bind="@Caption.FontSize" @bind:event="onchange">
+            <input type="number" @bind="@Caption.FontSize" @bind:event="onchange" min="1" max="128" step="1">
 
             <input type="color" @bind="@Caption.TextColor" @bind:event="oninput">
             <input type="text" @bind="@Caption.TextColor" @bind:event="oninput">
@@ -63,25 +72,25 @@
                     {
                         case HorizontalAlignment.Left:
                             <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
-                                <path stroke="currentColor" stroke-width="1" d="M 0  2 h 12"/>
+                                <path stroke="currentColor" stroke-width="1" d="M 0  4 h 12"/>
                                 <path stroke="currentColor" stroke-width="1" d="M 0  8 h  6"/>
-                                <path stroke="currentColor" stroke-width="1" d="M 0 14 h 12"/>
+                                <path stroke="currentColor" stroke-width="1" d="M 0 12 h 12"/>
                             </svg>
                             break;
 
                         case HorizontalAlignment.Center:
                             <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
-                                <path stroke="currentColor" stroke-width="1" d="M 2  2 h 12"/>
+                                <path stroke="currentColor" stroke-width="1" d="M 2  4 h 12"/>
                                 <path stroke="currentColor" stroke-width="1" d="M 5  8 h  6"/>
-                                <path stroke="currentColor" stroke-width="1" d="M 2 14 h 12"/>
+                                <path stroke="currentColor" stroke-width="1" d="M 2 12 h 12"/>
                             </svg>
                             break;
 
                         case HorizontalAlignment.Right:
                             <svg viewBox="0 0 16 16" style="height: 1rem; aspect-ratio: 1">
-                                <path stroke="currentColor" stroke-width="1" d="M 16  2 h -12"/>
+                                <path stroke="currentColor" stroke-width="1" d="M 16  4 h -12"/>
                                 <path stroke="currentColor" stroke-width="1" d="M 16  8 h  -6"/>
-                                <path stroke="currentColor" stroke-width="1" d="M 16 14 h -12"/>
+                                <path stroke="currentColor" stroke-width="1" d="M 16 12 h -12"/>
                             </svg>
                             break;
                     }

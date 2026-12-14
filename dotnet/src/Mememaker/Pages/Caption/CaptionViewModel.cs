@@ -11,6 +11,7 @@ public class CaptionViewModel : INotifyPropertyChanged
         Label = caption.Label;
         Content = caption.Content;
         Visible = caption.Visible;
+        Highlighted = false;
 
         Top = caption.Position.Top;
         Left = caption.Position.Left;
@@ -32,6 +33,7 @@ public class CaptionViewModel : INotifyPropertyChanged
     public string Label { get; }
     public string Content { get; set => SetField(ref field, value); }
     public bool Visible { get; set => SetField(ref field, value); }
+    public bool Highlighted { get; set => SetField(ref field, value); }
 
     public decimal Top { get; set => SetField(ref field, value); }
     public decimal Left { get; set => SetField(ref field, value); }

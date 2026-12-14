@@ -4,7 +4,7 @@
     return;
 }
 
-<svg class="container"
+<svg class="container @(Caption.Highlighted ? "highlight" : "")"
      x="@(Caption.Left - containerMargin)"
      y="@(Caption.Top - containerMargin)"
      width="@(Caption.Right - Caption.Left + 2 * containerMargin)"

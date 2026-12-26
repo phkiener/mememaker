@@ -22,7 +22,7 @@ public sealed partial class ExportDialog(IJSRuntime js, ILogger<ExportDialog> lo
         {
             try
             {
-                module = await js.InvokeAsync<IJSObjectReference>("import", "/Pages/Caption/ExportDialog.razor.js");
+                module = await js.InvokeAsync<IJSObjectReference>("import", "./../Pages/Caption/ExportDialog.razor.js");
             }
             catch (Exception ex)
             {

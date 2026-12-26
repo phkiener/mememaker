@@ -27,7 +27,7 @@ jobs:
 
       - name: Adjust base path for publish
         run: |
-          sed -i 's/<base path="\/">/<base path="\/mememaker\/">/' src/Mememaker/wwwroot/index.html
+          sed -i 's/<base href="\/">/<base href="\/mememaker\/">/' src/Mememaker/wwwroot/index.html
           cp src/Mememaker/wwwroot/index.html src/Mememaker/wwwroot/404.html
 
       - name: Restore workloads

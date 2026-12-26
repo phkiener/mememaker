@@ -1,12 +1,13 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using Mememaker.Templates;
+using Mememaker.Templates.Model;
 
 namespace Mememaker.Pages.Caption;
 
 public class CaptionViewModel : INotifyPropertyChanged
 {
-    public CaptionViewModel(Templates.Caption caption)
+    public CaptionViewModel(Templates.Model.Caption caption)
     {
         Label = caption.Label;
         Content = caption.Content;

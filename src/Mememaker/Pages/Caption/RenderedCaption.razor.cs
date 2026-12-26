@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using Mememaker.Templates;
+using Mememaker.Templates.Model;
 using Microsoft.AspNetCore.Components;
 
 namespace Mememaker.Pages.Caption;

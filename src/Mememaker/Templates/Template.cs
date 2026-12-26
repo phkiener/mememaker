@@ -1,3 +1,5 @@
+using Mememaker.Templates.Model;
+
 namespace Mememaker.Templates;
 
 public sealed record Template(

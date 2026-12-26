@@ -1,4 +1,4 @@
-namespace Mememaker.Templates;
+namespace Mememaker.Templates.Model;
 
 public sealed record TextStyle(
     string FontFamily,

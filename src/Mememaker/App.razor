@@ -1,17 +1,5 @@
-﻿@using Mememaker.Pages.Caption
-@using Mememaker.Pages.List
-
-@if (fetchingFailed is not null)
-{
-    <p>Fetching data failed: @fetchingFailed</p>
-    return;
-}
-
-@if (selectedTemplate is null)
-{
-    <ListPage OnTemplateSelected="@SelectTemplate" />
-}
-else
-{
-    <CaptionPage TemplateId="@selectedTemplate.Id" OnFinish="@(() => selectedTemplate = null)" />
-}
+﻿<Router AppAssembly="@typeof(App).Assembly" NotFoundPage="@typeof(NotFoundPage)">
+    <Found>
+        <RouteView RouteData="@context" />
+    </Found>
+</Router>

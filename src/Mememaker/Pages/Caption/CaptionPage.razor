@@ -1,9 +1,11 @@
+@page "/caption/{TemplateId}"
+
 @if (template is null)
 {
     return;
 }
 
-<PageHeader Title="@template.Title" OnBackClick="@OnFinish" />
+<PageHeader Title="@template.Title" />
 
 <main>
     <section id="preview">

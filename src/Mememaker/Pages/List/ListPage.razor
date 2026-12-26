@@ -1,3 +1,4 @@
+@page "/"
 <PageHeader />
 
 <main>
@@ -10,7 +11,7 @@
     <TemplateGrid>
         @foreach (var template in filteredTemplates)
         {
-            <TemplateCard Template="template" OnClick="@OnTemplateSelected" />
+            <TemplateCard Template="template" />
         }
     </TemplateGrid>
 </main>

@@ -18,10 +18,6 @@ public sealed partial class CaptionPage(
     [EditorRequired]
     public required string TemplateId { get; set; }
 
-    [Parameter]
-    [EditorRequired]
-    public required EventCallback OnFinish { get; set; }
-
     private List<CaptionViewModel> captions = [];
     private ExportDialog? exportDialog;
 

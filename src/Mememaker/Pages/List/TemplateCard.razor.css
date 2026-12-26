@@ -65,7 +65,7 @@ article:hover > .overlay {
     backdrop-filter: blur(2px);
 }
 
-.overlay > button {
+.overlay > a {
     visibility: hidden;
     transition: visibility 0ms 0ms ease-in-out;
 
@@ -82,6 +82,7 @@ article:hover > .overlay {
     font-weight: normal;
     line-height: 1.4;
 
+    text-decoration: none;
     cursor: pointer;
 
     &:hover {
@@ -96,7 +97,7 @@ article:hover > .overlay {
     }
 }
 
-article:hover > .overlay > button {
+article:hover > .overlay > a {
     visibility: revert-layer;
     transition: visibility 0ms 100ms ease-in-out;
 }

@@ -9,10 +9,6 @@ public sealed partial class ListPage(TemplateRepository templateRepository) : Co
     private List<Template> filteredTemplates = [];
     private string searchFilter = string.Empty;
 
-    [Parameter]
-    [EditorRequired]
-    public EventCallback<Template> OnTemplateSelected { get; set; }
-
     protected override async Task OnInitializedAsync()
     {
         allTemplates = await templateRepository.GetTemplatesAsync();

@@ -3,21 +3,19 @@ using Microsoft.AspNetCore.Components;
 
 namespace Mememaker.Pages.List;
 
-public sealed partial class ListPage : ComponentBase
+public sealed partial class ListPage(TemplateRepository templateRepository) : ComponentBase
 {
+    private IReadOnlyCollection<Template> allTemplates = [];
     private List<Template> filteredTemplates = [];
     private string searchFilter = string.Empty;
 
     [Parameter]
     [EditorRequired]
-    public required IEnumerable<Template> Templates { get; set; }
-
-    [Parameter]
-    [EditorRequired]
     public EventCallback<Template> OnTemplateSelected { get; set; }
 
-    protected override void OnParametersSet()
+    protected override async Task OnInitializedAsync()
     {
+        allTemplates = await templateRepository.GetTemplatesAsync();
         ApplyFilter();
     }
 
@@ -25,11 +23,11 @@ public sealed partial class ListPage : ComponentBase
     {
         if (searchFilter is "")
         {
-            filteredTemplates = Templates.ToList();
+            filteredTemplates = allTemplates.ToList();
             return;
         }
 
-        filteredTemplates = Templates.Where(IsMatch).ToList();
+        filteredTemplates = allTemplates.Where(IsMatch).ToList();
     }
 
     private bool IsMatch(Template template)

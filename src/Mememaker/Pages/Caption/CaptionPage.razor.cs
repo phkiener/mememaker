@@ -4,14 +4,19 @@ using Microsoft.JSInterop;
 
 namespace Mememaker.Pages.Caption;
 
-public sealed partial class CaptionPage(IJSRuntime browser) : ComponentBase
+public sealed partial class CaptionPage(
+    TemplateRepository templateRepository,
+    NavigationManager navigationManager,
+    IJSRuntime browser) : ComponentBase
 {
     private decimal imageHeight = 100;
     private decimal imageWidth = 100;
 
+    private Template? template = null;
+
     [Parameter]
     [EditorRequired]
-    public required Template Template { get; set; }
+    public required string TemplateId { get; set; }
 
     [Parameter]
     [EditorRequired]
@@ -20,9 +25,15 @@ public sealed partial class CaptionPage(IJSRuntime browser) : ComponentBase
     private List<CaptionViewModel> captions = [];
     private ExportDialog? exportDialog;
 
-    protected override void OnParametersSet()
+    protected override async Task OnParametersSetAsync()
     {
-        captions = Template.Captions.Select(t => new CaptionViewModel(t)).ToList();
+        template = await templateRepository.GetTemplateAsync(TemplateId);
+        captions = template?.Captions.Select(t => new CaptionViewModel(t)).ToList() ?? [];
+
+        if (template is null)
+        {
+            navigationManager.NotFound();
+        }
     }
 
     private async Task HandleImageLoaded()

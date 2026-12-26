@@ -13,5 +13,5 @@
 }
 else
 {
-    <CaptionPage Template="@selectedTemplate" OnFinish="@(() => selectedTemplate = null)" />
+    <CaptionPage TemplateId="@selectedTemplate.Id" OnFinish="@(() => selectedTemplate = null)" />
 }

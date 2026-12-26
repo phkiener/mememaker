@@ -1,8 +1,13 @@
-<PageHeader Title="@Template.Title" OnBackClick="@OnFinish" />
+@if (template is null)
+{
+    return;
+}
+
+<PageHeader Title="@template.Title" OnBackClick="@OnFinish" />
 
 <main>
     <section id="preview">
-        <img src="@Template.ImageUrl" alt="Template" @onload="@HandleImageLoaded">
+        <img src="@template.ImageUrl" alt="Template" @onload="@HandleImageLoaded">
         <svg viewBox="0 0 @imageWidth @imageHeight">
             @foreach (var caption in captions)
             {

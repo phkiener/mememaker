@@ -2,7 +2,7 @@
 @inherits InputBase<T>
 
 <fieldset>
-    <InputRadioGroup @bind-Value="Value" Name="@NameAttributeValue">
+    <InputRadioGroup Value="@Value" ValueChanged="@ValueChanged" ValueExpression="@ValueExpression" Name="@NameAttributeValue">
         @foreach (var value in Enum.GetValues<T>())
         {
             <label @key="value">

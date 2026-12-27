@@ -25,6 +25,10 @@ summary {
     grid-row-gap: 0.5rem;
 }
 
+summary > textarea {
+    grid-column: 1 / -1;
+}
+
 details:open > summary {
     border-bottom: 1px solid light-dark(var(--color-gray-500), var(--color-gray-500));
 }

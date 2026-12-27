@@ -23,9 +23,8 @@
 
         @foreach (var caption in captions)
         {
-            <CaptionSettings Caption="@caption" @key="@caption.Label"/>
+            <CaptionSettings Caption="@caption" @key="@caption.Label" OnDelete="@DeleteCaption"/>
         }
-
 
         <button type="button" @onclick="@AddCaption">Add caption</button>
 

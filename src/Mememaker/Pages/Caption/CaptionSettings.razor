@@ -4,10 +4,14 @@
     <summary>
         <span>@Caption.Label</span>
 
-        <label>
-            <InputCheckbox @bind-Value="@Caption.Visible"/>
-            Visible
-        </label>
+        <span>
+            <label>
+                <InputCheckbox @bind-Value="@Caption.Visible"/>
+                Visible
+            </label>
+
+            <button type="button" @onclick="@DeleteClicked">Delete</button>
+        </span>
 
         <textarea @bind="@Caption.Content" @bind:event="oninput">@Caption.Content</textarea>
     </summary>

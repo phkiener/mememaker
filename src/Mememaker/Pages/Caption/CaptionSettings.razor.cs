@@ -17,6 +17,9 @@ public sealed partial class CaptionSettings : ComponentBase, IDisposable
     [EditorRequired]
     public required CaptionViewModel Caption { get; set; }
 
+    [Parameter]
+    public EventCallback<CaptionViewModel> OnDelete { get; set; }
+
     protected override void OnAfterRender(bool firstRender)
     {
         if (firstRender)
@@ -36,5 +39,10 @@ public sealed partial class CaptionSettings : ComponentBase, IDisposable
     public void Dispose()
     {
         Caption.PropertyChanged -= OnPropertyChanged;
+    }
+
+    private Task DeleteClicked()
+    {
+        return OnDelete.InvokeAsync(Caption);
     }
 }

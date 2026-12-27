@@ -189,4 +189,9 @@ public sealed partial class CaptionPage(
             await module.DisposeAsync();
         }
     }
+
+    private void DeleteCaption(CaptionViewModel caption)
+    {
+        captions.Remove(caption);
+    }
 }

@@ -12,15 +12,23 @@ export function register(handle) {
 }
 
 function startDragging(evt) {
+    const container = evt.target.closest("[data-captionid]");
+    if (!container) {
+        return;
+    }
+
+    const targetCaption = container.dataset.captionid;
     if (evt.target.matches(".resize")) {
-        const container = evt.target.closest("[data-captionid]");
-        currentHandle = { kind: "resize", anchor: evt.target.dataset.anchor, caption: container.dataset.captionid };
+        currentHandle = { kind: "resize", anchor: evt.target.dataset.anchor, caption: targetCaption };
+        return;
     }
 
     if (evt.target.matches(".rotate")) {
-        const container = evt.target.closest("[data-captionid]");
-        currentHandle = { kind: "rotate", anchor: evt.target.dataset.anchor, caption: container.dataset.captionid };
+        currentHandle = { kind: "rotate", anchor: evt.target.dataset.anchor, caption: targetCaption };
+        return;
     }
+
+    currentHandle = { kind: "move", caption: targetCaption };
 }
 
 async function dragElement(evt) {
@@ -41,6 +49,10 @@ async function dragElement(evt) {
 
     if (currentHandle.kind === "rotate") {
         await pageHandle.invokeMethodAsync("RotateCaption", currentHandle.caption, currentHandle.anchor, transformed.x, transformed.y);
+    }
+
+    if (currentHandle.kind === "move") {
+        await pageHandle.invokeMethodAsync("MoveCaption", currentHandle.caption, transformed.x, transformed.y);
     }
 }
 

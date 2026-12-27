@@ -128,6 +128,25 @@ public sealed partial class CaptionPage(
         caption.Rotation = decimal.CreateSaturating(double.RadiansToDegrees(offset + rotation));
     }
 
+    [JSInvokable]
+    public void MoveCaption(string captionId, double x, double y)
+    {
+        var caption = captions.SingleOrDefault(c => c.Label == captionId);
+        if (caption is null)
+        {
+            return;
+        }
+
+        // TODO: Hackily assume we're always grabbing the center. For now.
+        var halfHeight = (caption.Bottom - caption.Top) / 2;
+        var halfWidth = (caption.Right - caption.Left) / 2;
+
+        caption.Top = Math.Clamp(0, decimal.CreateSaturating(y), imageHeight) - halfHeight;
+        caption.Bottom = Math.Clamp(0, decimal.CreateSaturating(y), imageHeight) + halfHeight;
+        caption.Left = Math.Clamp(0, decimal.CreateSaturating(x), imageWidth) - halfWidth;
+        caption.Right = Math.Clamp(0, decimal.CreateSaturating(x), imageWidth) + halfWidth;
+    }
+
     public async ValueTask DisposeAsync()
     {
         if (module is not null)

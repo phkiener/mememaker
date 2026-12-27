@@ -7,6 +7,7 @@ public sealed partial class ExportDialog(IJSRuntime js, ILogger<ExportDialog> lo
 {
     private IJSObjectReference? module;
     private const string canvasId = "export";
+    private const string dialogId = "exportdialog";
 
     [Parameter]
     [EditorRequired]

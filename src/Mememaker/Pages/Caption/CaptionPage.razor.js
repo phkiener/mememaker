@@ -16,6 +16,11 @@ function startDragging(evt) {
         const container = evt.target.closest("[data-captionid]");
         currentHandle = { kind: "resize", anchor: evt.target.dataset.anchor, caption: container.dataset.captionid };
     }
+
+    if (evt.target.matches(".rotate")) {
+        const container = evt.target.closest("[data-captionid]");
+        currentHandle = { kind: "rotate", anchor: evt.target.dataset.anchor, caption: container.dataset.captionid };
+    }
 }
 
 async function dragElement(evt) {
@@ -24,13 +29,18 @@ async function dragElement(evt) {
     }
 
     const svgContainer = evt.currentTarget;
-    if (currentHandle.kind === "resize") {
-        const point = svgContainer.createSVGPoint();
-        point.x = evt.clientX;
-        point.y = evt.clientY;
+    const point = svgContainer.createSVGPoint();
+    point.x = evt.clientX;
+    point.y = evt.clientY;
 
-        const transformed = point.matrixTransform(svgContainer.getScreenCTM().inverse());
+    const transformed = point.matrixTransform(svgContainer.getScreenCTM().inverse());
+
+    if (currentHandle.kind === "resize") {
         await pageHandle.invokeMethodAsync("ResizeCaption", currentHandle.caption, currentHandle.anchor, transformed.x, transformed.y);
+    }
+
+    if (currentHandle.kind === "rotate") {
+        await pageHandle.invokeMethodAsync("RotateCaption", currentHandle.caption, currentHandle.anchor, transformed.x, transformed.y);
     }
 }
 

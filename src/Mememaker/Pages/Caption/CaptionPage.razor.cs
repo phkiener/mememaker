@@ -67,7 +67,7 @@ public sealed partial class CaptionPage(
     }
 
     [JSInvokable]
-    public void ResizeCaption(string captionId, string anchor, decimal x, decimal y)
+    public void ResizeCaption(string captionId, string anchor, double x, double y)
     {
         var caption = captions.SingleOrDefault(c => c.Label == captionId);
         if (caption is null)
@@ -78,24 +78,54 @@ public sealed partial class CaptionPage(
         switch (anchor)
         {
             case "n" or "nw" or "ne":
-                caption.Top = Math.Clamp(0, y, caption.Bottom);
+                caption.Top = Math.Clamp(0, decimal.CreateSaturating(y), caption.Bottom);
                 break;
 
             case "s" or "sw" or "se":
-                caption.Bottom = Math.Clamp(caption.Top, y, imageHeight);
+                caption.Bottom = Math.Clamp(caption.Top, decimal.CreateSaturating(y), imageHeight);
                 break;
         }
 
         switch (anchor)
         {
             case "w" or "nw" or "sw":
-                caption.Left = Math.Clamp(0, x, caption.Right);
+                caption.Left = Math.Clamp(0, decimal.CreateSaturating(x), caption.Right);
                 break;
 
             case "e" or "ne" or "se":
-                caption.Right = Math.Clamp(caption.Left, x, imageWidth);
+                caption.Right = Math.Clamp(caption.Left, decimal.CreateSaturating(x), imageWidth);
                 break;
         }
+    }
+
+    [JSInvokable]
+    public void RotateCaption(string captionId, string anchor, double x, double y)
+    {
+        var caption = captions.SingleOrDefault(c => c.Label == captionId);
+        if (caption is null)
+        {
+            return;
+        }
+
+        var centerY = double.CreateSaturating(caption.Top + (caption.Bottom - caption.Top) / 2);
+        var centerX = double.CreateSaturating(caption.Left + (caption.Right - caption.Left) / 2);
+
+        var rotation = Math.Atan2(y - centerY, x - centerX);
+
+        // Using atan2 computes the angle to the x-axis.
+        // Depending on the anchor we're holding, this is not exactly what we need - so we add an offset
+        // to the actual rotation, in incremental 90° steps counter-clockwise.
+        // This way, we get the rotation to the best matching axis based on the anchor we're holding.
+        var offset = anchor switch
+        {
+            "e" => 0 * Math.PI,
+            "n" => 0.5 * Math.PI,
+            "w" => 1 * Math.PI,
+            "s" => 1.5 * Math.PI,
+            _ => 0
+        };
+
+        caption.Rotation = decimal.CreateSaturating(double.RadiansToDegrees(offset + rotation));
     }
 
     public async ValueTask DisposeAsync()

@@ -54,10 +54,10 @@ circle.handle.rotate {
     stroke: white;
     stroke-width: 1px;
 
-    &.n { cx: calc(0% + var(--size)); cy: 50%; }
-    &.w { cx: 50%; cy: calc(0% + var(--size)); }
-    &.e { cx: 50%; cy: calc(100% - var(--size)); }
-    &.s { cx: calc(100% - var(--size)); cy: 50%; }
+    &.n { cy: calc(0% + var(--size)); cx: 50%; }
+    &.w { cy: 50%; cx: calc(0% + var(--size)); }
+    &.e { cy: 50%; cx: calc(100% - var(--size)); }
+    &.s { cy: calc(100% - var(--size)); cx: 50%; }
 
     cursor: all-scroll;
 }

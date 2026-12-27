@@ -41,6 +41,8 @@
      transform="rotate(@Caption.Rotation)"
      transform-origin="@(Caption.Right - ((Caption.Right - Caption.Left) / 2)) @(Caption.Bottom - ((Caption.Bottom - Caption.Top) / 2))">
 
+    <rect x="0" y="0" width="100%" height="100%" fill="transparent" />
+
     @if (Caption.TextEffect is TextEffect.Background)
     {
         <rect x="0" y="0" width="100%" height="100%" fill="@Caption.EffectColor" />

@@ -30,13 +30,19 @@ rect.handle.resize {
     stroke: white;
     stroke-width: 1px;
 
-    &.nw, &.n, &.ne { x: calc(0% + var(--offset) - 0.5 * var(--size)); }
-    &.w, &.e        { x: calc(50% - 0.5 * var(--size)); }
-    &.sw, &.s, &.se { x: calc(100% - var(--offset) - 0.5 * var(--size)); }
+    &.nw, &.n, &.ne { y: calc(0% + var(--offset) - 0.5 * var(--size)); }
+    &.w, &.e        { y: calc(50% - 0.5 * var(--size)); }
+    &.sw, &.s, &.se { y: calc(100% - var(--offset) - 0.5 * var(--size)); }
 
-    &.nw, &.w, &.sw { y: calc(0% + var(--offset) - 0.5 * var(--size)); }
-    &.n, &.s        { y: calc(50% - 0.5 * var(--size)); }
-    &.ne, &.e, &.se { y: calc(100% - var(--offset) - 0.5 * var(--size)); }
+    &.nw, &.w, &.sw { x: calc(0% + var(--offset) - 0.5 * var(--size)); }
+    &.n, &.s        { x: calc(50% - 0.5 * var(--size)); }
+    &.ne, &.e, &.se { x: calc(100% - var(--offset) - 0.5 * var(--size)); }
+
+    &.nw, &.se { cursor: nwse-resize; }
+    &.ne, &.sw { cursor: nesw-resize; }
+
+    &.n, &.s   { cursor: ns-resize; }
+    &.w, &.e   { cursor: ew-resize; }
 }
 
 circle.handle.rotate {
@@ -52,9 +58,12 @@ circle.handle.rotate {
     &.w { cx: 50%; cy: calc(0% + var(--size)); }
     &.e { cx: 50%; cy: calc(100% - var(--size)); }
     &.s { cx: calc(100% - var(--size)); cy: 50%; }
+
+    cursor: all-scroll;
 }
 
 
 svg.content {
     user-select: none;
+    cursor: move;
 }

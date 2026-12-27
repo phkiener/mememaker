@@ -22,17 +22,20 @@ public sealed partial class CaptionPage(
     public required string TemplateId { get; set; }
 
     private List<CaptionViewModel> captions = [];
+    private string imageUrl = "";
     private ExportDialog? exportDialog;
 
     protected override async Task OnParametersSetAsync()
     {
         template = await templateRepository.GetTemplateAsync(TemplateId);
-        captions = template?.Captions.Select(t => new CaptionViewModel(t)).ToList() ?? [];
-
         if (template is null)
         {
             navigationManager.NotFound();
+            return;
         }
+
+        imageUrl = template.ImageUrl;
+        captions = template.Captions.Select(t => new CaptionViewModel(t)).ToList();
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)

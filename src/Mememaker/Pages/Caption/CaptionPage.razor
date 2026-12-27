@@ -9,7 +9,7 @@
 
 <main>
     <section id="preview">
-        <img src="@template.ImageUrl" alt="Template" @onload="@HandleImageLoaded">
+        <img src="@imageUrl" alt="Template" @onload="@HandleImageLoaded">
         <svg viewBox="0 0 @imageWidth @imageHeight">
             @foreach (var caption in captions)
             {
@@ -19,9 +19,11 @@
     </section>
 
     <section id="controls">
+        <input type="text" @bind="@imageUrl">
+
         @foreach (var caption in captions)
         {
-            <CaptionSettings Caption="@caption" @key="@caption.Label" />
+            <CaptionSettings Caption="@caption" @key="@caption.Label"/>
         }
 
         @if (exportDialog is not null)

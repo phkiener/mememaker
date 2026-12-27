@@ -1,6 +1,8 @@
 svg.container {
     --offset: 24px;
     display: none;
+
+    user-select: none;
 }
 
 svg:hover .container, .container.highlight {

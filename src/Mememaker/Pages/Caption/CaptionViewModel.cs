@@ -1,6 +1,5 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
-using Mememaker.Templates;
 using Mememaker.Templates.Model;
 
 namespace Mememaker.Pages.Caption;

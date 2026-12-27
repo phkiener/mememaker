@@ -1,4 +1,5 @@
 using Mememaker.Templates;
+using Mememaker.Templates.Model;
 using Microsoft.AspNetCore.Components;
 using Microsoft.JSInterop;
 
@@ -67,6 +68,35 @@ public sealed partial class CaptionPage(
         {
             Console.WriteLine(e);
         }
+    }
+
+    private void AddCaption()
+    {
+        var fontSize = 72m;
+        var halfHeight = imageHeight / 2;
+        var halfWidth = imageWidth / 2;
+
+        var caption = new Templates.Model.Caption(
+            Label: $"Caption-{captions.Count + 1}",
+            Content: "Text",
+            Visible: true,
+            Position: new Position(
+                Top: halfHeight - fontSize / 2,
+                Left: halfWidth - halfWidth / 2,
+                Right: halfWidth + halfWidth / 2,
+                Bottom: halfHeight + fontSize / 2,
+                Rotation: 0),
+            HorizontalAlignment: HorizontalAlignment.Center,
+            VerticalAlignment: VerticalAlignment.Center,
+            TextStyle: new TextStyle(
+                FontFamily: "Impact",
+                FontSize: (int)fontSize,
+                TextTransform: TextTransform.Uppercase,
+                TextEffect: TextEffect.Outline,
+                TextColor: "#FFFFFF",
+                EffectColor: "#000000"));
+
+        captions.Add(new CaptionViewModel(caption));
     }
 
     [JSInvokable]

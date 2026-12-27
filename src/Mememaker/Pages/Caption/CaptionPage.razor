@@ -26,6 +26,9 @@
             <CaptionSettings Caption="@caption" @key="@caption.Label"/>
         }
 
+
+        <button type="button" @onclick="@AddCaption">Add caption</button>
+
         @if (exportDialog is not null)
         {
             <button type="button" @onclick="@exportDialog.ShowExportAsync">Export</button>

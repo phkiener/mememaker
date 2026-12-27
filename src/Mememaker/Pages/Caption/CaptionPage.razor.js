@@ -28,7 +28,16 @@ function startDragging(evt) {
         return;
     }
 
-    currentHandle = { kind: "move", caption: targetCaption };
+    const svgContainer = evt.currentTarget;
+    const point = svgContainer.createSVGPoint();
+    point.x = evt.clientX;
+    point.y = evt.clientY;
+
+    // Translate a screen-space point into an "SVG-space" point
+    // (getScreenCTM is SVG -> screen, so we need to inverse the transform)
+    const transformed = point.matrixTransform(svgContainer.getScreenCTM().inverse());
+    currentHandle = { kind: "move", offset: { x: transformed.x - container.x.baseVal.value, y: transformed.y - container.y.baseVal.value }, caption: targetCaption };
+
 }
 
 async function dragElement(evt) {
@@ -41,6 +50,8 @@ async function dragElement(evt) {
     point.x = evt.clientX;
     point.y = evt.clientY;
 
+    // Translate a screen-space point into an "SVG-space" point
+    // (getScreenCTM is SVG -> screen, so we need to inverse the transform)
     const transformed = point.matrixTransform(svgContainer.getScreenCTM().inverse());
 
     if (currentHandle.kind === "resize") {
@@ -52,7 +63,7 @@ async function dragElement(evt) {
     }
 
     if (currentHandle.kind === "move") {
-        await pageHandle.invokeMethodAsync("MoveCaption", currentHandle.caption, transformed.x, transformed.y);
+        await pageHandle.invokeMethodAsync("MoveCaption", currentHandle.caption, currentHandle.offset.x, currentHandle.offset.y, transformed.x, transformed.y);
     }
 }
 

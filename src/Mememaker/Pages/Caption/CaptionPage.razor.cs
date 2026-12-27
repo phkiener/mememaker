@@ -129,7 +129,7 @@ public sealed partial class CaptionPage(
     }
 
     [JSInvokable]
-    public void MoveCaption(string captionId, double x, double y)
+    public void MoveCaption(string captionId, double offsetX, double offsetY, double x, double y)
     {
         var caption = captions.SingleOrDefault(c => c.Label == captionId);
         if (caption is null)
@@ -137,14 +137,14 @@ public sealed partial class CaptionPage(
             return;
         }
 
-        // TODO: Hackily assume we're always grabbing the center. For now.
-        var halfHeight = (caption.Bottom - caption.Top) / 2;
-        var halfWidth = (caption.Right - caption.Left) / 2;
+        var height = caption.Bottom - caption.Top;
+        var width = caption.Right - caption.Left;
 
-        caption.Top = Math.Clamp(0, decimal.CreateSaturating(y), imageHeight) - halfHeight;
-        caption.Bottom = Math.Clamp(0, decimal.CreateSaturating(y), imageHeight) + halfHeight;
-        caption.Left = Math.Clamp(0, decimal.CreateSaturating(x), imageWidth) - halfWidth;
-        caption.Right = Math.Clamp(0, decimal.CreateSaturating(x), imageWidth) + halfWidth;
+        caption.Top = Math.Clamp(0, decimal.CreateSaturating(y), imageHeight) - decimal.CreateSaturating(offsetY);
+        caption.Bottom = Math.Clamp(0, decimal.CreateSaturating(y), imageHeight) - decimal.CreateSaturating(offsetY) + height;
+
+        caption.Left = Math.Clamp(0, decimal.CreateSaturating(x), imageWidth) - decimal.CreateSaturating(offsetX);
+        caption.Right = Math.Clamp(0, decimal.CreateSaturating(x), imageWidth) - decimal.CreateSaturating(offsetX) + width;
     }
 
     public async ValueTask DisposeAsync()

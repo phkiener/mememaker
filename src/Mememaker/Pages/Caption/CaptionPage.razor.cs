@@ -78,6 +78,8 @@ public sealed partial class CaptionPage(
             return;
         }
 
+        // TODO: Do sum maths. When the caption is rotated, we need to adjust the position a bit so that the handle stays on the cursor.
+
         switch (anchor)
         {
             case "n" or "nw" or "ne":

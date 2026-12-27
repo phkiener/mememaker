@@ -24,12 +24,4 @@ public sealed partial class SegmentedToggleButton<T> : InputBase<T> where T : st
 
         return false;
     }
-
-    private void HandleChange(ChangeEventArgs changeEvent)
-    {
-        if (changeEvent.Value is string text)
-        {
-            CurrentValueAsString = text;
-        }
-    }
 }

@@ -2,25 +2,24 @@
 @inherits InputBase<T>
 
 <fieldset>
-    @foreach (var value in Enum.GetValues<T>())
-    {
-        <label @key="value">
-            <input type="radio"
-                   name="@NameAttributeValue"
-                   value="@value"
-                   checked="@(Value.Equals(value))"
-                   @onchange="@HandleChange">
+    <InputRadioGroup @bind-Value="Value" Name="@NameAttributeValue">
+        @foreach (var value in Enum.GetValues<T>())
+        {
+            <label @key="value">
+                <InputRadio Value="@value" />
 
-            <span>
-                @if (ChildContent is not null)
-                {
-                    @ChildContent(value)
-                }
-                else
-                {
-                    @value
-                }
-            </span>
-        </label>
-    }
+                <span>
+                    @if (ChildContent is not null)
+                    {
+                        @ChildContent(value)
+                    }
+                    else
+                    {
+                        @value
+                    }
+                </span>
+            </label>
+        }
+    </InputRadioGroup>
+
 </fieldset>

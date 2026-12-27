@@ -1,11 +1,12 @@
-@using Mememaker.Templates
 @using Mememaker.Templates.Model
+
 @if (!Caption.Visible)
 {
     return;
 }
 
 <svg class="container @(Caption.Highlighted ? "highlight" : "")"
+     data-captionid="@(Caption.Label)"
      x="@(Caption.Left - containerMargin)"
      y="@(Caption.Top - containerMargin)"
      width="@(Caption.Right - Caption.Left + 2 * containerMargin)"
@@ -14,16 +15,16 @@
      transform-origin="@(Caption.Right - ((Caption.Right - Caption.Left) / 2)) @(Caption.Bottom - ((Caption.Bottom - Caption.Top) / 2))">
     <rect class="outline" />
 
-    <rect class="handle resize nw" />
-    <rect class="handle resize n" />
-    <rect class="handle resize ne" />
+    <rect class="handle resize nw" data-anchor="nw" />
+    <rect class="handle resize n"  data-anchor="n" />
+    <rect class="handle resize ne" data-anchor="ne" />
 
-    <rect class="handle resize e" />
-    <rect class="handle resize w" />
+    <rect class="handle resize e" data-anchor="e" />
+    <rect class="handle resize w" data-anchor="w" />
 
-    <rect class="handle resize sw" />
-    <rect class="handle resize s" />
-    <rect class="handle resize se" />
+    <rect class="handle resize sw" data-anchor="sw" />
+    <rect class="handle resize s"  data-anchor="s" />
+    <rect class="handle resize se" data-anchor="se" />
 
     <circle class="handle rotate n" />
     <circle class="handle rotate e" />
@@ -32,6 +33,7 @@
 </svg>
 
 <svg class="content"
+     data-captionid="@(Caption.Label)"
      x="@(Caption.Left)"
      y="@(Caption.Top)"
      width="@(Caption.Right - Caption.Left)"

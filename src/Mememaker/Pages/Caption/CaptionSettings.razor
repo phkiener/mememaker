@@ -1,7 +1,6 @@
-@using Mememaker.Templates
 @using Mememaker.Templates.Model
 
-<details @onmouseenter="@(() => Caption.Highlighted = true)" @onmouseleave="@(() => Caption.Highlighted = false)">
+<details @onmouseenter="@(() => Caption.Highlighted = true)" @onmouseleave="@(() => Caption.Highlighted = false)" data-captionid="@(Caption.Label)">
     <summary>
         <span>@Caption.Label</span>
 
@@ -16,19 +15,19 @@
     <fieldset>
         <LabeledControl Label="Position">
             <span>Top:</span>
-            <input type="number" @bind="@Caption.Top" @bind:event="oninput" min="-100" max="9999" step="1">
+            <input type="number" @bind="@Caption.Top" name="top" @bind:event="oninput" min="-100" max="9999" step="1">
 
             <span>Left:</span>
-            <input type="number" @bind="@Caption.Left" @bind:event="oninput" min="-100" max="9999" step="1">
+            <input type="number" @bind="@Caption.Left" name="left" @bind:event="oninput" min="-100" max="9999" step="1">
 
             <span>Right:</span>
-            <input type="number" @bind="@Caption.Right" @bind:event="oninput" min="-100" max="9999" step="1">
+            <input type="number" @bind="@Caption.Right" name="right" @bind:event="oninput" min="-100" max="9999" step="1">
 
             <span>Bottom:</span>
-            <input type="number" @bind="@Caption.Bottom" @bind:event="oninput" min="-100" max="9999" step="1">
+            <input type="number" @bind="@Caption.Bottom" name="bottom" @bind:event="oninput" min="-100" max="9999" step="1">
 
             <span>Rotation:</span>
-            <input type="number" @bind="@Caption.Rotation" @bind:event="oninput" min="0" max="360" step="0.5">
+            <input type="number" @bind="@Caption.Rotation" name="rotation" @bind:event="oninput" min="0" max="360" step="0.5">
         </LabeledControl>
 
         <LabeledControl Label="Text">

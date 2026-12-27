@@ -64,5 +64,5 @@ function getTranslatedCoordinates(svg, point) {
     svgPoint.x = point.x;
     svgPoint.y = point.y;
 
-    return point.matrixTransform(svg.getScreenCTM().inverse());
+    return svgPoint.matrixTransform(svg.getScreenCTM().inverse());
 }
